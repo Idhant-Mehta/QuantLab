@@ -1,124 +1,96 @@
-# QuantLab · NIFTY call premium forecasting
+# QuantLab | NIFTY call premium forecasting
 
-[Open the notebook](QuantLab.ipynb) · [Compare models](notebook_models/comparison.csv) · [Inspect test predictions](notebook_models/holdout.csv) · [View the V1.0 snapshot](https://github.com/Idhant-Mehta/QuantLab/tree/v1.0.0)
+QuantLab uses one-minute market data to predict the future price of a NIFTY call option in rupees per unit. It compares each price model with a simple forecast that the premium will stay at its current value.
 
-**Can a machine learning model forecast a NIFTY call option premium more accurately than simply using its last price?** QuantLab tests that question at 1, 5 and 15 minutes using 23,600 one-minute candles. The [Jupyter notebook](QuantLab.ipynb) contains the full experiment, from reading the raw files to explaining a forecast and saving the trained models.
+**Start with [V2.3 · Learn pandas and compare direction models](version-02/QuantLab-V2.3.ipynb)**. Section 1A explores a real one-minute options file. Section 3A explains the training table, section 4 compares forecasting methods and section 6 shows which moves the model missed. [V2.2](version-02/previous/QuantLab-V2.2.ipynb) tests additional training history. Use [V2.1](version-02/previous/QuantLab-V2.1.ipynb) for five-minute price estimates and [Version 01](version-01/QuantLab.ipynb) for forecasts at three horizons.
 
-**V1.0 finding** — Ridge reduced the one-minute average error by less than ₹0.001 per forecast. At five and fifteen minutes, the last price was more accurate on all three test dates. The sample does not establish a trading advantage.
+**[V2.4 · Can direction accuracy exceed 90%?](version-02/experiments/QuantLab-V2.4.ipynb)** tests two new CatBoost variants on 103 additional historical test dates and compares prediction accuracy with how often each model makes a call.
 
-## A five-minute forecast in context
+## Folder guide
 
-At noon IST on 30 October 2026, the NIFTY 23,000 call expiring on 3 November traded at ₹185.85. Huber regression predicted ₹182.23 for 12:05. The actual premium rose to ₹187.00.
+```text
+quantwork/
+├── README.md
+├── notebook-requirements.txt
+├── version-01/
+│   ├── QuantLab.ipynb             Original price models
+│   ├── data/                      Supplied JSON files
+│   ├── notebook_models/           Trained models and evaluation files
+│   ├── docs/                      Forecast example
+│   └── README.md
+└── version-02/
+    ├── QuantLab-V2.3.ipynb        Current direction notebook
+    ├── experiments/               V2.4 accuracy and coverage study
+    ├── previous/                  Four earlier notebooks
+    ├── data/trademarkk/           Downloaded market data
+    ├── results/                   Saved models and metrics by version
+    ├── docs/                      Market data request
+    └── README.md
+```
 
-![The premium rose to ₹187.00 at 12:05, above the forecast of ₹182.23 and within the estimated range of ₹168.16 to ₹196.29.](docs/forecast-example.png)
+The reference classifier is in `version-02/results/v2.3/direction.joblib`. The [Version 02 guide](version-02/README.md#where-to-find-files) explains the other outputs. The Version 02 data and results stay local. Running a notebook creates its required folders on a new checkout.
 
-The model missed by **₹4.77**, compared with **₹1.15** for the last-price forecast. The actual close fell inside the estimated 80% range even though the model got the direction wrong. Section 7 of the notebook shows how the inputs contributed to this estimate.
+## Notebook history
 
-## Run the notebook
+| Version | Open this notebook | What it does |
+|---|---|---|
+| [01](version-01/README.md) | [QuantLab.ipynb](version-01/QuantLab.ipynb) | Compares Ridge, Huber, Random Forest and XGBoost at 1, 5 and 15 minutes. Saves fitted models and test predictions. |
+| [02](version-02/README.md) | [QuantLab-V2.ipynb](version-02/previous/QuantLab-V2.ipynb) | Tests whether prices at nearby strikes help and trains a separate up/down classifier. |
+| [02](version-02/README.md) | [QuantLab-V2-External.ipynb](version-02/previous/QuantLab-V2-External.ipynb) | Compares short and long call histories, then adds NIFTY spot and put prices on the same test rows. |
+| [02.1](version-02/README.md) | [QuantLab-V2.1.ipynb](version-02/previous/QuantLab-V2.1.ipynb) | Compares Huber and XGBoost, scores rise probabilities on all outcomes, and saves the selected research models. |
+| [02.2](version-02/README.md) | [QuantLab-V2.2.ipynb](version-02/previous/QuantLab-V2.2.ipynb) | Adds 31 expiry files, compares identical models with different training histories, and checks rise and fall recall. |
+| [02.3](version-02/README.md) | [QuantLab-V2.3.ipynb](version-02/QuantLab-V2.3.ipynb) | Compares logistic regression, PCA, K-means features, AdaBoost, CatBoost, LightGBM, XGBoost and three blends. Includes an optional t-SNE visualization. |
+| [02.4](version-02/README.md) | [QuantLab-V2.4.ipynb](version-02/experiments/QuantLab-V2.4.ipynb) | Checks the 90% target with additional inputs, a model that learns flat outcomes and a separate test of high scores. |
 
-To browse the saved charts, tables and explanations, open [QuantLab.ipynb](QuantLab.ipynb) directly on GitHub. To retrain locally, use Python 3.13 and the [pinned dependencies](notebook-requirements.txt). The recorded run used Python 3.13.2. A CPU is sufficient.
+## Datasets
+
+| Source | Coverage used | Location |
+|---|---|---|
+| [Original NIFTY call files](version-01/data/) | 13 JSON files, 23,600 one-minute candles on 14 dates in November 2025 and October 2026 | Included in `version-01/data/`. The Version 02 pilot reuses these files. |
+| [TradeMarkk · India Index & Options 1-minute OHLC on Hugging Face](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m) | V2.4 adds 53 earlier expiries to the V2.3 sample, covering 250 additional dates from July 2023 to August 2024. | V2.4 verifies 513.4 MB in `version-02/data/trademarkk/`. It downloads only missing files. Git ignores this cache. |
+
+The public dataset is for **noncommercial educational use** under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [Version 02 guide](version-02/README.md#dataset-and-reproducibility) links to the exact snapshot and explains the checks. The original files and the public feed are kept separate.
+
+## Setup
+
+Open the repository folder in VS Code or JupyterLab. You can read the saved charts and results without retraining. To run the notebooks, install the [shared dependencies](notebook-requirements.txt) once from the repository root using Python 3.13.
 
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/Idhant-Mehta/QuantLab.git
-cd QuantLab
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r notebook-requirements.txt
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
-<details>
-<summary>macOS or Linux</summary>
+### macOS or Linux
 
 ```bash
-git clone https://github.com/Idhant-Mehta/QuantLab.git
-cd QuantLab
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r notebook-requirements.txt
 .venv/bin/python -m jupyterlab
 ```
 
-</details>
+1. Open one of the notebooks above and select the `.venv` kernel. Each notebook works from its own folder or the repository root.
+2. Choose **Restart Kernel and Run All Cells**. A CPU is sufficient. Versions 01, 02.1, 02.2 and 02.3 can also train XGBoost on a compatible NVIDIA GPU.
+3. Each Version 02 notebook runs independently. The pilot reads the included Version 01 validation results. None overwrites the Version 01 models.
 
-1. Open **QuantLab.ipynb** in JupyterLab. In VS Code, open the repository folder and select the `.venv` Python kernel.
-2. Check the device settings in section 1. The defaults detect CUDA and compare GPU and CPU training when a compatible GPU is available.
-3. Choose **Restart Kernel and Run All Cells**. Run from the repository root so the notebook can find [data/](data/).
+> **Before rerunning Version 01**, back up any [saved models and reports](version-01/notebook_models/) you want to keep. Running all cells replaces those files.
 
-> [!IMPORTANT]
-> Running all cells replaces the nine saved models and five evaluation files in [notebook_models/](notebook_models/). Keep a separate copy of any run you want to compare. The original JSON files stay unchanged.
+## What the tests showed
 
-## Test results
+[V2.4](version-02/README.md#v24-accuracy-test) reached **53.49%** on moving prices across 103 additional historical test dates, compared with 53.25% for V2.3. The difference did not consistently repeat in 2026. Scores over 90% appeared only on small subsets.
 
-The final test covers **28–30 October 2026**. Each row compares the selected model with a forecast that carries the current premium forward to the same target minute.
+In [V2.3](version-02/README.md#v23-direction-comparison), **CatBoost** scored 53.09% across 11 validation windows versus 52.57% for the majority baseline. Logistic regression caught more rises and led on balanced accuracy. CatBoost remains a research candidate. The study found no decisive advantage over the other leading methods.
 
-| Horizon | Selected model | Forecasts | Model MAE | Last-price MAE | Direction correct | 80% range coverage |
-|---|---|---:|---:|---:|---:|---:|
-| 1 min | Ridge | 7,644 | **₹2.3787** | ₹2.3794 | 51.96% | 80.46% |
-| 5 min | Huber | 7,560 | ₹4.8037 | **₹4.7808** | 51.00% | 81.72% |
-| 15 min | Ridge | 7,350 | ₹8.1953 | **₹8.0480** | 49.79% | 84.73% |
+In [V2.2](version-02/README.md#v22-results), the new blend predicted 56.34% of five-minute moves correctly on four additional May sessions, compared with 54.50% for V2.1. The longer replays favored V2.1. The extra history has yet to show a consistent advantage.
 
-- **Mean absolute error (MAE)** averages the size of each miss in rupees per option unit. Bold values indicate the lower error.
-- **Direction correct** measures how often the predicted move had the right sign, excluding unchanged actual prices.
-- **Range coverage** measures how often the observed premium fell between the lower and upper estimates. The nominal target is 80%.
+In [V2.1](version-02/README.md#v21-results), XGBoost improved the probability estimates for a price rise. At the default 50% cutoff it detected only 17.49% of rises on the separate historical test. The original Huber model still won validation for price. Its historical test error was ₹4.1703 versus ₹4.1807 for the current price.
 
-The [run report](notebook_models/report.json) records the exact scores, dates, input hashes, software versions and device selection. The [test export](notebook_models/holdout.csv) contains all 22,554 forecasts. Its `minute` column is the forecast origin in minutes after midnight IST. Its `minutes` column is the horizon.
+In [Version 01](version-01/README.md#test-results), Ridge narrowly beat the current price at one minute. The current price was more accurate at five and fifteen minutes.
 
-## How the experiment works
+In [Version 02](version-02/README.md#five-minute-results), the model trained on 98 days of call history had a mean absolute error of ₹6.8035 across 34,900 five-minute forecasts. The current price scored ₹6.8113. The difference was less than one paisa per forecast, and the model won on 11 of 20 test days. Adding spot and puts did not improve the result.
 
-### Data and features
+The experiments cover different dates and contracts. Compare models within each test. These results do not establish a reliable trading advantage. Neither version simulates order execution or trading costs.
 
-The [13 input files](data/) cover 62 contract sessions across 14 trading dates in November 2025 and October 2026. The target is a **call option premium**. The dataset contains no underlying NIFTY spot levels or individual stock prices.
-
-The notebook treats Unix timestamps as candle starts and labels completed candles by their closing time in IST. It checks price bounds, volume, duplicate minutes, gaps and clock alignment across strikes. Each session contributes 375 or 385 candles as supplied. No bars are inserted across missing dates.
-
-Each prediction uses 21 completed candles to calculate 14 features covering momentum, candle shape, relative volume, volatility, time of day and days to expiry. The model learns the future price change in units of the recent 20-minute average true range, then converts the estimate back to rupees.
-
-### Model selection
-
-| Stage | Dates | Procedure |
-|---|---|---|
-| Initial training | 3–11 Nov 2025, six observed dates | Establish the first training window. |
-| Walk-forward validation | 12–14 Nov 2025 and 26–27 Oct 2026 | Fit on earlier dates and score every strike on the next date. Repeat five times. |
-| Final test | 28–30 Oct 2026 | Freeze the winners trained through 27 October and score all three dates. |
-| Refit | All 14 dates | Train the selected algorithms for later sessions. |
-
-Ridge, Huber, Random Forest and XGBoost compete separately at each horizon. The lowest pooled validation MAE selects the trained model. The last-price benchmark remains visible even when it wins overall. The 80% range uses the 80th percentile of the selected model’s absolute validation errors scaled by recent volatility.
-
-Compare the [pooled scores](notebook_models/comparison.csv) with the [individual validation dates](notebook_models/validation_folds.csv) to see how performance varies.
-
-### Optional GPU training
-
-Only XGBoost uses CUDA. Ridge, Huber and Random Forest train on the CPU. The notebook checks the device after a real test fit and again during training.
-
-| Section 1 setting | Effect |
-|---|---|
-| `REQUESTED_DEVICE = "auto"` | Use CUDA when the probe succeeds, otherwise use CPU. |
-| `REQUESTED_DEVICE = "cuda"` | Require CUDA and stop if unavailable. |
-| `REQUESTED_DEVICE = "cpu"` | Run all training on CPU. |
-| `BENCHMARK = False` | Skip the extra CPU comparison when using CUDA. |
-
-On this small dataset, the CPU completed the 15 matched XGBoost validation fits faster than the RTX 4050 Laptop GPU. GPU training slightly reduced XGBoost’s five-minute error, but the selected models stayed the same. See the [device benchmark](notebook_models/xgboost_devices.csv) for per-fit timings and errors.
-
-## Forecast a later session
-
-Use section 9 after running the setup and model cells. Put new data in an `incoming/` folder at the repository root to keep it separate from training data. This folder is ignored by Git.
-
-1. Supply a JSON file with a `symbol` such as `NSE:NIFTY26N0323000CE` and a `candles` array. Each candle contains `[unix_start_seconds, open, high, low, close, volume]`.
-2. Include at least 21 consecutive completed one-minute candles for one contract on a date after **30 October 2026**, the cutoff for the bundled models. The helper uses the latest date in the file.
-3. In the last code cell, set `NEW_FILE` to the file path and `EXPIRY` to the verified contract expiry in `YYYY-MM-DD` format. Set `SESSION_END` to `930` for 15:30 IST or `940` for 15:40 IST, according to the session.
-4. Choose `MODEL_FAMILY = "best"` for the validation winners or `"xgboost"` for the alternatives. Run the cell to see the forecast and estimated range for each horizon that fits before the close.
-
-| Saved files in [notebook_models/](notebook_models/) | Purpose |
-|---|---|
-| `replay_*m.joblib` | Reproduce the historical test with models trained through 27 October. |
-| `best_*m.joblib` | Forecast later sessions with the winners refit on all 14 dates. |
-| `xgboost_*m.joblib` | Try the separately fitted XGBoost alternatives. |
-
-All saved estimators support CPU inference. Only load model files from a trusted source.
-
-## Limits and next experiment
-
-The forecasts overlap in time, and several strikes follow the same underlying index. The 22,554 forecasts therefore represent far fewer independent observations. The three test dates were excluded from model selection in this pipeline, though they were visible during earlier exploratory work.
-
-The next useful test is to freeze the current settings and score newly collected sessions across different market conditions. This notebook measures forecasting error only. It has no live feed, order execution or trading-cost simulation.
+[Original V1.0 snapshot](https://github.com/Idhant-Mehta/QuantLab/tree/v1.0.0) · [Version 01 forecast example](version-01/docs/forecast-example.png) · [Data request for future research](version-02/docs/data-request.md)

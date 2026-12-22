@@ -4,3 +4,7 @@ __pycache__/
 .env
 .env.*
 incoming/
+
+# Public market cache and reproducible local experiment outputs
+/version-02/data/
+/version-02/results/
