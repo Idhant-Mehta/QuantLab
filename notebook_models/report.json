@@ -1,0 +1,295 @@
+{
+  "initial": [
+    "2025-11-03",
+    "2025-11-04",
+    "2025-11-06",
+    "2025-11-07",
+    "2025-11-10",
+    "2025-11-11"
+  ],
+  "validation": [
+    "2025-11-12",
+    "2025-11-13",
+    "2025-11-14",
+    "2026-10-26",
+    "2026-10-27"
+  ],
+  "holdout": [
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30"
+  ],
+  "sha256": {
+    "NSE_NIFTY25N1125900CE_2025-11-03_2025-11-07.json": "3c3571faaba8937ca586b041d0c03e5de81f5b7a7530f2b2689e3f14fc576bf4",
+    "NSE_NIFTY25N1126100CE_2025-11-03_2025-11-07.json": "12963d8b21f7443a9d80950fa73f6d06d86e95887a5fce394eda66163425b23f",
+    "NSE_NIFTY25N1126300CE_2025-11-03_2025-11-07.json": "d9897affe364083f22ee284c3439c3920345b0b19a8106a4e1ba1f56fb03e6c3",
+    "NSE_NIFTY25N1825800CE_2025-11-10_2025-11-14.json": "c86f537f5a75169a2aa991cc9ed4179569dacacb0bee3bac773ab91b2964f147",
+    "NSE_NIFTY25N1826000CE_2025-11-10_2025-11-14.json": "ce59523fce3d7ab4942bf44852b60905eb512b1703c799fa704b77aa090e67a8",
+    "NSE_NIFTY25N1826200CE_2025-11-10_2025-11-14.json": "8cb6c8d15f3cafb1e21c374eb97dc40457e3a208dfceb9ac1accefba8939ccdf",
+    "NSE_NIFTY26N0322700CE_2026-10-26_2026-10-30.json": "82ec18d79e328f63a1f00569b264176d3e22bcefec9f0aa39d6c89969ab1e915",
+    "NSE_NIFTY26N0322800CE_2026-10-26_2026-10-30.json": "db511e963c6f2896db1f406b6485f1040da8e9f4cdf0b0c1427e72de1609c9fb",
+    "NSE_NIFTY26N0322900CE_2026-10-26_2026-10-30.json": "932996d1a92917d265b1197e9bddf869e052769fcfece61c2701a385d3aabdf3",
+    "NSE_NIFTY26N0323000CE_2026-10-26_2026-10-30.json": "30246de4706a4a81ed04d61b3abd9baad7ca4d21b15195685dec548bd69e2e7f",
+    "NSE_NIFTY26N0323100CE_2026-10-26_2026-10-30.json": "ba7684c6355d2fcb6b737209f66e209618fed6ee40367acc9404dd31cbd2c857",
+    "NSE_NIFTY26N0323200CE_2026-10-26_2026-10-30.json": "c5d3cce39a607b195cd098238998e10b6782431e7b69cbfccfb59deb61cbbf3c",
+    "NSE_NIFTY26N0323300CE_2026-10-26_2026-10-30.json": "2997c5346baf338da86812180f627df768513338c3c36ab68e75b8d5749bd008"
+  },
+  "python": "3.13.2",
+  "seed": 42,
+  "features": [
+    "move_1",
+    "move_3",
+    "move_5",
+    "move_10",
+    "move_20",
+    "mean_gap",
+    "body",
+    "range",
+    "position",
+    "relative_volume",
+    "volatility_ratio",
+    "relative_atr",
+    "time_of_day",
+    "days_to_expiry"
+  ],
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "numpy": "2.2.3",
+    "pandas": "2.2.3",
+    "joblib": "1.4.2",
+    "xgboost": "3.1.2",
+    "matplotlib": "3.10.1"
+  },
+  "bars": 23600,
+  "sessions": 62,
+  "results": {
+    "1": {
+      "winner": "Ridge",
+      "validation": {
+        "Ridge": {
+          "n": 8282,
+          "mae": 2.1561624755482955,
+          "rmse": 3.238293916926856,
+          "moved": 8185,
+          "direction": 0.5375687232742822
+        },
+        "Huber": {
+          "n": 8282,
+          "mae": 2.1607429905265625,
+          "rmse": 3.254260192217238,
+          "moved": 8185,
+          "direction": 0.5326817348808797
+        },
+        "Random Forest": {
+          "n": 8282,
+          "mae": 2.1629198124269973,
+          "rmse": 3.2490434279292026,
+          "moved": 8185,
+          "direction": 0.525717776420281
+        },
+        "XGBoost": {
+          "n": 8282,
+          "mae": 2.1645021409966794,
+          "rmse": 3.2567447355068793,
+          "moved": 8185,
+          "direction": 0.5153329260843006
+        },
+        "Last price": {
+          "n": 8282,
+          "mae": 2.1649843033083798,
+          "rmse": 3.2412126480824037,
+          "moved": 8185,
+          "direction": 0.0
+        }
+      },
+      "test": {
+        "n": 7644,
+        "mae": 2.3787234256031033,
+        "rmse": 3.559655295818024,
+        "moved": 7540,
+        "direction": 0.5196286472148541,
+        "coverage": 0.804552590266876
+      },
+      "baseline": {
+        "n": 7644,
+        "mae": 2.3793563579277865,
+        "rmse": 3.563939675774391,
+        "moved": 7540,
+        "direction": 0.0
+      },
+      "q80": 0.8348428127255105,
+      "development_n": 14654,
+      "refit_n": 22298
+    },
+    "5": {
+      "winner": "Huber",
+      "validation": {
+        "Ridge": {
+          "n": 8190,
+          "mae": 4.655958462169346,
+          "rmse": 7.305600431892698,
+          "moved": 8131,
+          "direction": 0.5020292706924118
+        },
+        "Huber": {
+          "n": 8190,
+          "mae": 4.65327827993393,
+          "rmse": 7.321382099051364,
+          "moved": 8131,
+          "direction": 0.509285450744066
+        },
+        "Random Forest": {
+          "n": 8190,
+          "mae": 4.702820705504165,
+          "rmse": 7.450350982756276,
+          "moved": 8131,
+          "direction": 0.49649489607674335
+        },
+        "XGBoost": {
+          "n": 8190,
+          "mae": 4.718937364689696,
+          "rmse": 7.496167881253359,
+          "moved": 8131,
+          "direction": 0.4856721190505473
+        },
+        "Last price": {
+          "n": 8190,
+          "mae": 4.63075702075702,
+          "rmse": 7.326481272672976,
+          "moved": 8131,
+          "direction": 0.0
+        }
+      },
+      "test": {
+        "n": 7560,
+        "mae": 4.803720138891317,
+        "rmse": 7.268669544101348,
+        "moved": 7498,
+        "direction": 0.5100026673779675,
+        "coverage": 0.8171957671957671
+      },
+      "baseline": {
+        "n": 7560,
+        "mae": 4.78079365079365,
+        "rmse": 7.235263485071757,
+        "moved": 7498,
+        "direction": 0.0
+      },
+      "q80": 1.7778084164015446,
+      "development_n": 14490,
+      "refit_n": 22050
+    },
+    "15": {
+      "winner": "Ridge",
+      "validation": {
+        "Ridge": {
+          "n": 7960,
+          "mae": 8.53643708081564,
+          "rmse": 13.34178466370739,
+          "moved": 7945,
+          "direction": 0.4566393958464443
+        },
+        "Huber": {
+          "n": 7960,
+          "mae": 8.590974780027967,
+          "rmse": 13.361856151747672,
+          "moved": 7945,
+          "direction": 0.5001887979861548
+        },
+        "Random Forest": {
+          "n": 7960,
+          "mae": 8.956425884247635,
+          "rmse": 14.011041499702925,
+          "moved": 7945,
+          "direction": 0.4758967904342354
+        },
+        "XGBoost": {
+          "n": 7960,
+          "mae": 8.97519144192828,
+          "rmse": 14.000817570037213,
+          "moved": 7945,
+          "direction": 0.45210824417872875
+        },
+        "Last price": {
+          "n": 7960,
+          "mae": 8.428473618090452,
+          "rmse": 13.342630428301279,
+          "moved": 7945,
+          "direction": 0.0
+        }
+      },
+      "test": {
+        "n": 7350,
+        "mae": 8.19533021721505,
+        "rmse": 12.515965526023372,
+        "moved": 7308,
+        "direction": 0.49794745484400654,
+        "coverage": 0.8473469387755102
+      },
+      "baseline": {
+        "n": 7350,
+        "mae": 8.048020408163264,
+        "rmse": 12.280325991706613,
+        "moved": 7308,
+        "direction": 0.0
+      },
+      "q80": 3.258753696422734,
+      "development_n": 14080,
+      "refit_n": 21430
+    }
+  },
+  "xgboost": {
+    "requested": "auto",
+    "device": "cuda:0",
+    "validation": [
+      {
+        "minutes": 1,
+        "device": "cpu",
+        "fits": 5,
+        "fit_seconds": 0.1959751000003962,
+        "forecasts": 8282,
+        "mae": 2.163246117688391
+      },
+      {
+        "minutes": 1,
+        "device": "cuda:0",
+        "fits": 5,
+        "fit_seconds": 0.4416045000007216,
+        "forecasts": 8282,
+        "mae": 2.164502140996679
+      },
+      {
+        "minutes": 5,
+        "device": "cpu",
+        "fits": 5,
+        "fit_seconds": 0.16082439999945564,
+        "forecasts": 8190,
+        "mae": 4.723090532329202
+      },
+      {
+        "minutes": 5,
+        "device": "cuda:0",
+        "fits": 5,
+        "fit_seconds": 0.4665610000001834,
+        "forecasts": 8190,
+        "mae": 4.718937364689696
+      },
+      {
+        "minutes": 15,
+        "device": "cpu",
+        "fits": 5,
+        "fit_seconds": 0.20416210000030333,
+        "forecasts": 7960,
+        "mae": 8.917525104127536
+      },
+      {
+        "minutes": 15,
+        "device": "cuda:0",
+        "fits": 5,
+        "fit_seconds": 0.6239245000006122,
+        "forecasts": 7960,
+        "mae": 8.97519144192828
+      }
+    ]
+  }
+}

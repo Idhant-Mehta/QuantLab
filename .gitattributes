@@ -1,0 +1,3 @@
+data/*.json -text
+*.joblib binary
+*.ipynb text eol=lf
