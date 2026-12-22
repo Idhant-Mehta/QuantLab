@@ -1,6 +1,6 @@
 # QuantLab Version 01 · NIFTY call premium forecasting
 
-[Open the notebook](QuantLab.ipynb) · [Compare models](notebook_models/comparison.csv) · [Inspect test predictions](notebook_models/holdout.csv) · [View the V1.0 snapshot](https://github.com/Idhant-Mehta/QuantLab/tree/v1.0.0)
+[QuantLab home](../README.md) · [Open the notebook](QuantLab.ipynb) · [Compare models](notebook_models/comparison.csv) · [Inspect test predictions](notebook_models/holdout.csv) · [View the V1.0 snapshot](https://github.com/Idhant-Mehta/QuantLab/tree/v1.0.0)
 
 **Can a machine learning model forecast a NIFTY call option premium more accurately than simply using its last price?** QuantLab tests that question at 1, 5 and 15 minutes using 23,600 one-minute candles. The [Jupyter notebook](QuantLab.ipynb) contains the full experiment, from reading the raw files to explaining a forecast and saving the trained models.
 

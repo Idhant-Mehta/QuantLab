@@ -1,5 +1,7 @@
 # QuantLab V2 · NIFTY market data request
 
+[Data and methods](README.md) · [Version 02](../README.md) · [Home](../../README.md)
+
 ## Message to the data provider
 
 Could you share **6–12 consecutive months of one-minute NIFTY 50 spot and option data**, including expired contracts? I’m testing whether synchronized index and option prices improve forecasts of call premiums 1, 5 and 15 minutes ahead. If a full export is difficult, a **20-session sample** spanning multiple expiries would let me check the format and timestamps first. Please include the spot series for the existing sample dates if available.
