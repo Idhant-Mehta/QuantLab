@@ -1,6 +1,10 @@
 # QuantLab · NIFTY option forecasting
 
-**[V4.0 · Local dashboard and training guide](version-04/README.md)** adds call and put forecasts for premium range, realized volatility, implied volatility and market regime. On 18 replay sessions, range MAE fell from ₹15.98 with the prior range to ₹11.44. The calibrated trading policy took no trades. [Inspect the evaluation](version-04/models/v4_report.json).
+**[V4.0 · Notebook research and training guide](version-04/README.md)** adds call and put forecasts for premium range, realized volatility, implied volatility and market regime. On 18 replay sessions, range MAE fell from ₹15.98 with the prior range to ₹11.44. The calibrated trading policy took no trades. [Inspect the evaluation](version-04/models/v4_report.json).
+
+[Open V4 notebook](version-04/QuantLab-V4.ipynb) · [V5 accuracy/coverage follow-up](version-05/QuantLab-V5.ipynb)
+
+[V6 regime redesign and evidence](version-06/QuantLab-V6.ipynb) — exploratory development results, not an independent test.
 
 [Open V3.2](version-03/QuantLab-V3.2.ipynb) · [Longer horizons](version-03/V3.2.md) · [Open V3.1](version-03/QuantLab-V3.1.ipynb) · [Feature comparison](version-03/V3.1.md) · [Open V3.0](version-03/QuantLab-V3.0.ipynb) · [Compare with V2.7](version-03/README.md#five-minute-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
 

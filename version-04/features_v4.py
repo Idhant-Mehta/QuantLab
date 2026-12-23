@@ -186,8 +186,6 @@ def training_data():
     sample_time = df.loc[df.slot, "timestamp"].max()
     example = options.loc[options.timestamp.between(sample_time.normalize(), sample_time)]
     MODELS.mkdir(exist_ok=True)
-    from replay import prepare
-    prepare(df, options, spot)
     example.merge(spot, on="timestamp").to_csv(MODELS / "example.csv", index=False)
     return df
 

@@ -4,9 +4,8 @@ import unittest
 
 import numpy as np
 import pandas as pd
-from fastapi.testclient import TestClient
 
-from app_v4 import app, MODELS
+from features_v4 import MODELS
 from bs_greeks import bs_price_and_greeks, implied_volatility_vec
 from costs_nse_2026 import compute_nse_trade_pnl, get_nifty_lot_size, get_sell_stt_rate
 from features_v4 import FEATURES, OPTIONS, SPOT, build_v4_dataset
@@ -15,7 +14,6 @@ from features_v4 import FEATURES, OPTIONS, SPOT, build_v4_dataset
 class ReplayTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.client = TestClient(app)
         cls.raw = pd.read_csv(MODELS / "example.csv", parse_dates=["timestamp"])
         cls.full = build_v4_dataset(cls.raw[OPTIONS], cls.raw[SPOT])
         cls.report = json.loads((MODELS / "v4_report.json").read_text())
@@ -58,17 +56,6 @@ class ReplayTests(unittest.TestCase):
         gap_df = build_v4_dataset(gap[OPTIONS], gap[SPOT])
         self.assertTrue(gap_df[gap_df.timestamp == row.timestamp].exit_px_30m.isna().all())
 
-    def test_upload_formats(self):
-        demo = self.client.get("/demo").json()
-        self.assertTrue(len(demo) >= 2)
-        for name, data in [("input.csv", self.client.get("/sample.csv").content),
-                           ("input.parquet", self.raw.to_parquet(index=False))]:
-            response = self.client.post("/predict", files={"file": (name, data)})
-            self.assertEqual(response.status_code, 200, response.text[:200])
-            self.assertEqual(demo, response.json())
-        self.assertEqual(self.client.post("/predict", files={"file": ("bad.csv", b"a,b\n1,2")}).status_code, 422)
-        self.assertEqual(self.client.post("/predict", files={"file": ("bad.parquet", b"bad")}).status_code, 422)
-
     def test_replay(self):
         self.assertEqual(len(self.report["by_expiry"]), self.report["test_expiries"])
         slots = pd.read_csv(MODELS / "replay.csv", parse_dates=["timestamp"])
@@ -81,18 +68,4 @@ class ReplayTests(unittest.TestCase):
                 self.assertEqual(fold["metrics"]["pnl"]["trades"], 0)
 
 
-    def test_playback(self):
-        picks = self.client.get("/playback").json()
-        for name in ("opening", "midday", "strongest"):
-            url = "/playback/" + str(picks[name])
-            row = self.client.get(url).json()
-            self.assertNotIn("exit", row)
-            self.assertEqual(len(row["drivers"]), 4)
-            future = self.client.get(url + "?reveal=true").json()
-            self.assertEqual(len(future["candles"]), 31)
-            self.assertEqual(future["exit"], future["candles"][-1][3])
-            self.assertEqual(future["price"], future["candles"][15][3])
-        costs = self.client.get("/costs").json()["Unfiltered"]
-        self.assertAlmostEqual(costs["gross"]["net_per_unit"], costs["net"]["gross_per_unit"])
-        self.assertAlmostEqual(costs["net"]["net_per_unit"], self.report["test"]["ungated"]["net_per_unit"])
-
+    

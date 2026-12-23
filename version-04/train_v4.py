@@ -1,4 +1,4 @@
-"""Expanding weekly replays. The API uses the exact final fold, including its cutoff."""
+# Expanding weekly replays and calibrated research models.
 import json
 from pathlib import Path
 
