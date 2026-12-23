@@ -6,7 +6,8 @@
 
 | Study | Required inputs | First step |
 | --- | --- | --- |
-| V4 | Spot index and 28 expiries, about 100 MB | Set `DOWNLOAD_MISSING = True` in the [main notebook](../../version-04/QuantLab-V4.ipynb) |
+| Hybrid | Index, 26 earlier expiries, 28 V4 expiries and the July 7 stress contract | Set `DOWNLOAD_MISSING = True` in the [hybrid notebook](../../hybrid/QuantLab.ipynb). It checks both [base](v26-inputs.json) and [extra](review-extra.json) manifests. |
+| V4 | Spot index and 28 expiries, about 100 MB | Set `DOWNLOAD_MISSING = True` in the [V4 notebook](../../version-04/QuantLab-V4.ipynb) |
 | V1 and V2 pilot | 13 local JSON files | [Inspect the bundled files](../../version-01/data/) |
 | V2.7 | 256 files, about 914 MB | Run the [V2.7 setup cells](../QuantLab-V2.7.ipynb) |
 | Model review | V2.7 plus five expiries | [Get the extra files](#model-review-inputs) |
@@ -84,4 +85,4 @@ Run the study from the project root. It verifies all 261 files against the [V2.7
 
 ---
 
-[Project home](../../README.md) · [Main notebook](../../version-04/QuantLab-V4.ipynb) · [Data guide](../../version-02/docs/README.md)
+[Project home](../../README.md) · [Main notebook](../../hybrid/QuantLab.ipynb) · [Data guide](../../version-02/docs/README.md)

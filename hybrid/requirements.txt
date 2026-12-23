@@ -1,0 +1,4 @@
+-r ../notebook-requirements.txt
+scipy==1.15.2
+threadpoolctl==3.5.0
+torch>=2.9,<3

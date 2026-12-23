@@ -101,4 +101,4 @@ The [data request](../docs/data-request.md) lists the next inputs to seek, inclu
 
 ---
 
-[Project home](../../README.md) · [Main notebook](../../version-04/QuantLab-V4.ipynb) · [Data guide](../../version-02/docs/README.md)
+[Project home](../../README.md) · [Main notebook](../../hybrid/QuantLab.ipynb) · [Data guide](../../version-02/docs/README.md)

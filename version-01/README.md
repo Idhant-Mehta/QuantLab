@@ -14,7 +14,7 @@ At noon IST on 30 October 2026, the 23,000 call expiring on 3 November traded at
 
 ## Run Version 01
 
-After [setup](../README.md#setup), open [QuantLab.ipynb](QuantLab.ipynb) from the project root or this folder and choose **Restart Kernel and Run All Cells**. The notebook works offline with the [13 original JSON files](data/). It uses 21 completed candles to compute 14 features for one contract at a time. A full run replaces only its generated `version-01/results/` files.
+After [setup](../README.md#run-the-archived-studies), open [QuantLab.ipynb](QuantLab.ipynb) from the project root or this folder and choose **Restart Kernel and Run All Cells**. The notebook works offline with the [13 original JSON files](data/). It uses 21 completed candles to compute 14 features for one contract at a time. A full run replaces only its generated `version-01/results/` files.
 
 The [original evaluation tables](notebook_models/) remain available for reproducibility and the V2 pilot. They use the old selection rule. The updated notebook reads and writes its own local bundles in `results/`.
 
@@ -80,4 +80,4 @@ The [original comparison](notebook_models/comparison.csv) selected a trained alg
 
 ---
 
-[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)
+[Project home](../README.md) · [Main notebook](../hybrid/QuantLab.ipynb) · [Data guide](../version-02/docs/README.md)

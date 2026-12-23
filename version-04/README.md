@@ -1,8 +1,8 @@
-[QuantLab](../README.md) / **V4 · Main study**
+[QuantLab](../README.md) / **V4 · Benchmark**
 
 # Forecasting NIFTY option range and volatility
 
-**[Open the notebook](QuantLab-V4.ipynb)** · [Run locally](../README.md#setup) · [Evaluation JSON](models/v4_report.json) · [Timing rules](#data-and-timing)
+**[Open the notebook](QuantLab-V4.ipynb)** · [Run locally](../README.md#run-v4) · [Evaluation JSON](models/v4_report.json) · [Timing rules](#data-and-timing)
 
 The strongest result was the **30-minute range forecast**. Mean absolute error fell by 28.44% across 14,982 observations. Sections 5 and 6 of the notebook show the saved charts and a historical example.
 
@@ -50,10 +50,10 @@ A regressor predicts the change from current annualized Black–Scholes IV. The 
 
 ## Reproduce the results
 
-Follow the [setup guide](../README.md#setup). With the cache ready, run `python run_v4.py` from this folder. Both training paths refresh two model bundles, a sample CSV and the evaluation JSON. The notebook checks predictions after reloading the bundles. Only the JSON report is tracked in `models/`.
+Follow the [setup guide](../README.md#run-v4). With the cache ready, run `python run_v4.py` from this folder. Both training paths refresh two model bundles, a sample CSV and the evaluation JSON. The notebook checks predictions after reloading the bundles. Only the JSON report is tracked in `models/`.
 
 Run `python -m unittest -v` to check the implementation. Before training, the feature tests use generated bars.
 
 ---
 
-[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)
+[Project home](../README.md) · [Main notebook](../hybrid/QuantLab.ipynb) · [Data guide](../version-02/docs/README.md)

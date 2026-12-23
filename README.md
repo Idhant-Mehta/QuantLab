@@ -1,10 +1,10 @@
 # QuantLab
 
 <p align="center"><strong>NIFTY options · Range and volatility forecasts</strong><br>
-Python 3.13 &nbsp; / &nbsp; CatBoost &nbsp; / &nbsp; Jupyter</p>
+Python 3.13 &nbsp; / &nbsp; PyTorch + CatBoost &nbsp; / &nbsp; Jupyter</p>
 
 <p align="center">
-<a href="version-04/QuantLab-V4.ipynb"><strong>Open V4 notebook</strong></a> &nbsp; · &nbsp;
+<a href="hybrid/QuantLab.ipynb"><strong>Open hybrid notebook</strong></a> &nbsp; · &nbsp;
 <a href="#setup">Quick start</a> &nbsp; · &nbsp;
 <a href="#latest-results">Results</a> &nbsp; · &nbsp;
 <a href="#version-index">All versions</a> &nbsp; · &nbsp;
@@ -13,20 +13,38 @@ Python 3.13 &nbsp; / &nbsp; CatBoost &nbsp; / &nbsp; Jupyter</p>
 
 ## How wide will the next 30 minutes be?
 
-QuantLab estimates the difference between the highest and lowest premiums of a NIFTY call or put. Across 18 test sessions, the model reduced average absolute error from **₹15.98 to ₹11.44** compared with repeating the previous range. It beat that baseline in all five test expiry groups.
+QuantLab estimates the difference between the highest and lowest premiums of a NIFTY call or put over 30 minutes, after a one-minute delay. The **hybrid model reduced mean absolute error from ₹11.44 to ₹11.14** versus V4 on 14,982 matched observations. It improved on V4 in 12 of 18 sessions and four of five expiry groups.
 
-![Mean absolute error fell 28.44% for range, 19.48% for realized volatility, 4.42% for implied volatility and 0.37% for premium at unchanged spot.](version-04/docs/errors.png)
+![Validation and replay errors for all six candidates. The selected blend had the lowest error in both comparisons.](hybrid/comparison.png)
 
-The gain was much smaller for the 15-minute premium estimate, just **₹0.05 per unit**. These results measure forecast error. They do not establish trade profitability.
+## Latest results
 
-| If you want to… | Start here |
-| --- | --- |
-| See an example without installing anything | [Saved tables and charts in sections 5–6](version-04/QuantLab-V4.ipynb) |
-| Understand how the model was tested | [V4 methods](version-04/README.md) · [Evaluation JSON](version-04/models/v4_report.json) |
-| Reproduce the study | [Setup](#setup) · [Dataset and checksums](version-02/docs/README.md#dataset-and-reproducibility) |
-| Explore the research history | [Version index](#version-index) · [Archived dashboard](version-04-legacy/README.md) |
+| Historical evaluation | Observations | V4 MAE | Hybrid MAE | Error reduction |
+| --- | ---: | ---: | ---: | ---: |
+| 18 sessions, April–May 2026 | 14,982 | ₹11.44 | **₹11.14** | 2.63% |
+| 9 scored sessions, longer-dated June sample | 3,503 | ₹9.56 | **₹9.07** | 5.10% |
+
+The blend won on earlier validation data. It combines a GRU using 30 candles and K-Means context (63.36%), two CatBoost forecasts (16.27% and 14.21%) and the previous range (6.16%). Percentages are rounded. The saved GPU run used 211,124 historical snapshots across 259 sessions, including training and evaluation.
+
+The 80% and 90% intervals covered 78.65% and 88.89% of observed ranges in the main replay. These historical results measure range size. They do not establish direction accuracy or trading profitability. Previous studies examined these periods.
+
+**[Read the executed notebook](hybrid/QuantLab.ipynb)** · [Saved predictor](hybrid/selected.joblib) · [Data guide](version-02/docs/README.md) · [V4 benchmark](#v4-benchmark)
 
 ## Setup
+
+Use Python 3.13 from the repository root. The saved tables and figures are visible on GitHub without installing anything.
+
+```powershell
+python -m pip install -r hybrid/requirements.txt
+python -m jupyterlab
+```
+
+Open [hybrid/QuantLab.ipynb](hybrid/QuantLab.ipynb). On a fresh checkout, set `DOWNLOAD_MISSING = True` in section 1 and run all cells. The notebook verifies the inputs before training. The GRU uses CUDA when available and otherwise runs on CPU. The published run used PyTorch 2.9.1+cu128 and CatBoost 1.2.8. Different environments can produce different weights.
+
+> [!IMPORTANT]
+> Running all cells replaces the tracked `hybrid/selected.joblib` with a locally trained model. Keep a separate copy if you want to compare runs. Only load trusted joblib files. Section 6 shows the scoring function and a reload check.
+
+### Run V4
 
 **1. Launch JupyterLab** from the repository root with Python 3.13.
 
@@ -46,7 +64,9 @@ python -m unittest discover -s version-04 -p "test_v4.py" -v
 
 Both training paths refresh the local model bundles, sample CSV and JSON report. Only the report is tracked in `version-04/models/`. The tests also run before training using generated example bars for the feature checks.
 
-## Latest results
+## V4 benchmark
+
+![V4 error reductions across four forecasts](version-04/docs/errors.png)
 
 Two chronological tests covered **18 sessions from 29 April to 27 May 2026**. Each test used earlier expiries for training and a separate period for calibration. The full dataset contained 105,193 eligible observations across 126 sessions.
 
@@ -77,11 +97,12 @@ Earlier experiments used these dates. Nearby strikes and overlapping windows are
 
 ## Version index
 
-**V4 is the main model.** Earlier studies measured price error or direction accuracy. V4 measures range and volatility error, so the scores are not directly comparable.
+**The hybrid is the main range model.** V4 provides the benchmark and separate volatility forecasts. Earlier studies measured price error or direction accuracy. V4 measures range and volatility error, so the scores are not directly comparable.
 
 | Version | Open a notebook | What it studies |
 | --- | --- | --- |
-| **V4 current** | **[Main notebook](version-04/QuantLab-V4.ipynb)** | **Option range, volatility and calibrated intervals** |
+| **Hybrid** | **[Main notebook](hybrid/QuantLab.ipynb)** | **30-minute range, model comparison and calibrated intervals** |
+| [V4](version-04/README.md) | [Benchmark notebook](version-04/QuantLab-V4.ipynb) | Option range, volatility and calibrated intervals |
 | [V1](version-01/README.md) | [Revised V1](version-01/QuantLab.ipynb) · [Original release](https://github.com/Idhant-Mehta/QuantLab/blob/v1.0.0/QuantLab.ipynb) | Premium forecasts on the bundled JSON files |
 | [V2](version-02/previous/README.md) | [Pilot](version-02/previous/QuantLab-V2.ipynb) · [External data](version-02/previous/QuantLab-V2-External.ipynb) · [2.1](version-02/previous/QuantLab-V2.1.ipynb) · [2.2](version-02/previous/QuantLab-V2.2.ipynb) | New data sources and longer training history |
 | [V2.3–2.7](version-02/README.md) | [2.3](version-02/QuantLab-V2.3.ipynb) · [2.4](version-02/experiments/QuantLab-V2.4.ipynb) · [2.5](version-02/experiments/QuantLab-V2.5.ipynb) · [2.6](version-02/QuantLab-V2.6.ipynb) · [2.7](version-02/QuantLab-V2.7.ipynb) | Five-minute forecasts, confidence filters and baseline comparisons |
@@ -96,6 +117,6 @@ Install the additional notebook dependencies with `python -m pip install -r arch
 
 - V1 and the V2 pilot run offline. For later V2 and V3 experiments, check the [data guide](version-02/docs/README.md) and the notebook's setup cells. Some runs download over 900 MB.
 - The original V4 uses the same 29 data files as the main notebook. The [dashboard guide](version-04-legacy/README.md) covers its extra dependencies and local training.
-- The [model review](version-02/docs/README.md#model-review-inputs) needs the V2.7 cache and five additional files. Raw external data and fitted model bundles stay local.
+- The [model review](version-02/docs/README.md#model-review-inputs) needs the V2.7 cache and five additional files. Raw external data and archived model bundles stay local.
 
 [Back to top](#quantlab)

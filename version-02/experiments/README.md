@@ -89,7 +89,7 @@ The chart uses the validation winner for each period. A line stops when no predi
 
 The 53 additional expiry files span August 3, 2023 through August 1, 2024. Their first trading date is July 28, 2023. The historical model used 23 expiry groups for initial fitting and eight for validation, then refit on all 31. It evaluated the next 22. For the 2026 comparison we kept the original 688,860 training rows and checked the V2.3 probabilities against both saved files.
 
-1. Follow the [shared setup](../../README.md#setup) and open [QuantLab-V2.4.ipynb](QuantLab-V2.4.ipynb). Select **Restart Kernel and Run All Cells**. No earlier run is required.
+1. Follow the [shared setup](../../README.md#run-the-archived-studies) and open [QuantLab-V2.4.ipynb](QuantLab-V2.4.ipynb). Select **Restart Kernel and Run All Cells**. No earlier run is required.
 2. The notebook verifies 145 option files and one spot file from the [shared dataset](../docs/README.md#dataset-and-reproducibility). It trains on CPU and checks the predictions after reloading each selected model.
 3. Inspect section 6 for score thresholds and section 7 for the comparison by expiry. If earlier V2.3 predictions are present, section 5 checks the control against them.
 
@@ -106,4 +106,4 @@ The chart on this page is a snapshot of the saved run. Retraining replaces the l
 
 ---
 
-[Project home](../../README.md) · [Main notebook](../../version-04/QuantLab-V4.ipynb) · [Data guide](../../version-02/docs/README.md)
+[Project home](../../README.md) · [Main notebook](../../hybrid/QuantLab.ipynb) · [Data guide](../../version-02/docs/README.md)

@@ -103,4 +103,4 @@ Assume ₹0.60 round-trip brokerage before GST and ₹0.20 slippage per unit. Th
 
 ---
 
-[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)
+[Project home](../README.md) · [Main notebook](../hybrid/QuantLab.ipynb) · [Data guide](../version-02/docs/README.md)
