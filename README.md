@@ -4,8 +4,6 @@
 
 [Open V4 notebook](version-04/QuantLab-V4.ipynb) · [V5 accuracy/coverage follow-up](version-05/QuantLab-V5.ipynb)
 
-[V6 regime redesign and evidence](version-06/QuantLab-V6.ipynb) — exploratory development results, not an independent test.
-
 [Open V3.2](version-03/QuantLab-V3.2.ipynb) · [Longer horizons](version-03/V3.2.md) · [Open V3.1](version-03/QuantLab-V3.1.ipynb) · [Feature comparison](version-03/V3.1.md) · [Open V3.0](version-03/QuantLab-V3.0.ipynb) · [Compare with V2.7](version-03/README.md#five-minute-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
 
 QuantLab uses one-minute market data to forecast **the price of a NIFTY call option** and **whether its premium will rise or fall**. Each Jupyter notebook includes the code, explanations and saved results. You can read them on GitHub without installing Python.
