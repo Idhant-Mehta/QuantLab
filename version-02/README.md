@@ -1,8 +1,10 @@
-# QuantLab · Five-minute forecasts
+[QuantLab](../README.md) / [Research index](../README.md#version-index) / **V2 · Archive**
 
-> Archived research · [Current V4 notebook](../version-04/QuantLab-V4.ipynb) · [All versions](../README.md#version-index)
+# Five-minute direction forecasts
 
-[Home](../README.md) · [Setup](../README.md#setup) · [Data and methods](docs/README.md) · [Earlier experiments](previous/README.md) · [Version 01](../version-01/README.md)
+**[Open V2.7](QuantLab-V2.7.ipynb)** · [Notebook guide](#choose-a-notebook) · [Data](docs/README.md) · [Setup](../README.md#run-the-archived-studies)
+
+On 126 later sessions, V2.7 scored **53.26%** on moving prices. The balanced rule caught more rises (46.60% versus 28.66%) while reducing overall accuracy to 52.86%. Both estimates of improvement over V2.6 include zero in their uncertainty ranges.
 
 ## Archived direction model
 
@@ -145,3 +147,7 @@ Paths below start in `version-02/`. You can run the notebooks from their own fol
 | [docs](docs/) | [Dataset and reproducibility](docs/README.md), chart snapshots and [field definitions](docs/data-request.md) |
 
 Git ignores `data/` and `results/` inside Version 02. Each notebook verifies its own input files. Retraining replaces the corresponding results, while the archive stays untouched.
+
+---
+
+[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)

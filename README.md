@@ -1,10 +1,50 @@
-# QuantLab V4 · NIFTY option range and volatility
+# QuantLab
 
-[Main notebook](version-04/QuantLab-V4.ipynb) · [Version index](#version-index) · [Setup](#setup) · [Evaluation](version-04/models/v4_report.json) · [Methods](version-04/README.md) · [Data guide](version-02/docs/README.md)
+<p align="center"><strong>NIFTY options · Range and volatility forecasts</strong><br>
+Python 3.13 &nbsp; / &nbsp; CatBoost &nbsp; / &nbsp; Jupyter</p>
 
-**Start with the [executed notebook](version-04/QuantLab-V4.ipynb).** It contains the full Python implementation, saved tables and four charts. Sections 5 and 6 compare forecast errors, show a historical example and examine coverage across expiry groups. You can read the results without installing dependencies or downloading the dataset.
+<p align="center">
+<a href="version-04/QuantLab-V4.ipynb"><strong>Open V4 notebook</strong></a> &nbsp; · &nbsp;
+<a href="#setup">Quick start</a> &nbsp; · &nbsp;
+<a href="#latest-results">Results</a> &nbsp; · &nbsp;
+<a href="#version-index">All versions</a> &nbsp; · &nbsp;
+<a href="version-02/docs/README.md">Data guide</a>
+</p>
 
-QuantLab uses CatBoost to estimate how much NIFTY call and put premiums vary over short periods. **The 30-minute range forecast reduced mean absolute error by 28.44%**, from ₹15.98 to ₹11.44. It beat the previous-range baseline in all five test expiry groups. The 15-minute premium estimate improved by only ₹0.05 per unit.
+## How wide will the next 30 minutes be?
+
+QuantLab estimates the difference between the highest and lowest premiums of a NIFTY call or put. Across 18 test sessions, the model reduced average absolute error from **₹15.98 to ₹11.44** compared with repeating the previous range. It beat that baseline in all five test expiry groups.
+
+![Mean absolute error fell 28.44% for range, 19.48% for realized volatility, 4.42% for implied volatility and 0.37% for premium at unchanged spot.](version-04/docs/errors.png)
+
+The gain was much smaller for the 15-minute premium estimate, just **₹0.05 per unit**. These results measure forecast error. They do not establish trade profitability.
+
+| If you want to… | Start here |
+| --- | --- |
+| See an example without installing anything | [Saved tables and charts in sections 5–6](version-04/QuantLab-V4.ipynb) |
+| Understand how the model was tested | [V4 methods](version-04/README.md) · [Evaluation JSON](version-04/models/v4_report.json) |
+| Reproduce the study | [Setup](#setup) · [Dataset and checksums](version-02/docs/README.md#dataset-and-reproducibility) |
+| Explore the research history | [Version index](#version-index) · [Archived dashboard](version-04-legacy/README.md) |
+
+## Setup
+
+**1. Launch JupyterLab** from the repository root with Python 3.13.
+
+```powershell
+python -m pip install -r notebook-requirements.txt
+python -m jupyterlab
+```
+
+**2. Prepare the data.** Open [QuantLab-V4.ipynb](version-04/QuantLab-V4.ipynb). The notebook checks 29 local Parquet files against embedded SHA-256 checksums. On a fresh checkout, set `DOWNLOAD_MISSING = True` in the setup cell to retrieve missing files (about 100 MB total), or follow the [data guide](version-02/docs/README.md) to prepare the cache manually. Restart the kernel and run all cells.
+
+**3. Optional command-line run.** Once the data is cached, retrain and run the six checks from the project root. Skip the first command to run only the checks.
+
+```powershell
+python version-04/run_v4.py
+python -m unittest discover -s version-04 -p "test_v4.py" -v
+```
+
+Both training paths refresh the local model bundles, sample CSV and JSON report. Only the report is tracked in `version-04/models/`. The tests also run before training using generated example bars for the feature checks.
 
 ## Latest results
 
@@ -41,33 +81,14 @@ Earlier experiments used these dates. Nearby strikes and overlapping windows are
 
 | Version | Open a notebook | What it studies |
 | --- | --- | --- |
-| V1 | [Revised V1](version-01/QuantLab.ipynb) · [Original release](https://github.com/Idhant-Mehta/QuantLab/blob/v1.0.0/QuantLab.ipynb) | Premium forecasts on the bundled JSON files |
-| V2 | [Pilot](version-02/previous/QuantLab-V2.ipynb) · [External data](version-02/previous/QuantLab-V2-External.ipynb) · [2.1](version-02/previous/QuantLab-V2.1.ipynb) · [2.2](version-02/previous/QuantLab-V2.2.ipynb) | New data sources and longer training history |
-| V2.3–2.7 | [2.3](version-02/QuantLab-V2.3.ipynb) · [2.4](version-02/experiments/QuantLab-V2.4.ipynb) · [2.5](version-02/experiments/QuantLab-V2.5.ipynb) · [2.6](version-02/QuantLab-V2.6.ipynb) · [2.7](version-02/QuantLab-V2.7.ipynb) | Five-minute forecasts, confidence filters and baseline comparisons |
-| V3 | [3.0](version-03/QuantLab-V3.0.ipynb) · [3.1](version-03/QuantLab-V3.1.ipynb) · [3.2](version-03/QuantLab-V3.2.ipynb) | Two-stage predictions, feature selection and longer horizons |
 | **V4 current** | **[Main notebook](version-04/QuantLab-V4.ipynb)** | **Option range, volatility and calibrated intervals** |
+| [V1](version-01/README.md) | [Revised V1](version-01/QuantLab.ipynb) · [Original release](https://github.com/Idhant-Mehta/QuantLab/blob/v1.0.0/QuantLab.ipynb) | Premium forecasts on the bundled JSON files |
+| [V2](version-02/previous/README.md) | [Pilot](version-02/previous/QuantLab-V2.ipynb) · [External data](version-02/previous/QuantLab-V2-External.ipynb) · [2.1](version-02/previous/QuantLab-V2.1.ipynb) · [2.2](version-02/previous/QuantLab-V2.2.ipynb) | New data sources and longer training history |
+| [V2.3–2.7](version-02/README.md) | [2.3](version-02/QuantLab-V2.3.ipynb) · [2.4](version-02/experiments/QuantLab-V2.4.ipynb) · [2.5](version-02/experiments/QuantLab-V2.5.ipynb) · [2.6](version-02/QuantLab-V2.6.ipynb) · [2.7](version-02/QuantLab-V2.7.ipynb) | Five-minute forecasts, confidence filters and baseline comparisons |
+| [V3](version-03/README.md) | [3.0](version-03/QuantLab-V3.0.ipynb) · [3.1](version-03/QuantLab-V3.1.ipynb) · [3.2](version-03/QuantLab-V3.2.ipynb) | Two-stage predictions, feature selection and longer horizons |
 | V4 archive | [Original study](version-04-legacy/QuantLab-V4.ipynb) · [Dashboard](version-04-legacy/README.md) | Three models including the retired regime classifier |
 | Additional research | [Model review](QuantLab-Model-Review.ipynb) | Historical regime diagnostics using the extended cache |
 
-## Setup
-
-Use Python 3.13. From the repository root, run the following commands.
-
-```powershell
-python -m pip install -r notebook-requirements.txt
-python -m jupyterlab
-```
-
-Open [QuantLab-V4.ipynb](version-04/QuantLab-V4.ipynb). The notebook checks 29 local Parquet files against embedded SHA-256 checksums. On a fresh checkout, set `DOWNLOAD_MISSING = True` in the setup cell to retrieve missing files (about 100 MB total), or follow the [data guide](version-02/docs/README.md) to prepare the cache manually. Restart the kernel and run all cells.
-
-The command-line runner expects the cache to exist. With the same Python environment, run these commands from the repository root.
-
-```powershell
-python version-04/run_v4.py
-python -m unittest discover -s version-04 -p "test_v4.py" -v
-```
-
-Both training paths refresh the local model bundles, sample CSV and JSON report. Only the report is tracked in `version-04/models/`. The tests also run before training using generated example bars for the feature checks.
 
 ### Run the archived studies
 
@@ -76,3 +97,5 @@ Install the additional notebook dependencies with `python -m pip install -r arch
 - V1 and the V2 pilot run offline. For later V2 and V3 experiments, check the [data guide](version-02/docs/README.md) and the notebook's setup cells. Some runs download over 900 MB.
 - The original V4 uses the same 29 data files as the main notebook. The [dashboard guide](version-04-legacy/README.md) covers its extra dependencies and local training.
 - The [model review](version-02/docs/README.md#model-review-inputs) needs the V2.7 cache and five additional files. Raw external data and fitted model bundles stay local.
+
+[Back to top](#quantlab)

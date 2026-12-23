@@ -1,10 +1,10 @@
-# QuantLab V3.0 · Two-stage NIFTY call forecasts
+[QuantLab](../README.md) / [Research index](../README.md#version-index) / **V3 · Archive**
 
-> Archived research · [Current V4 notebook](../version-04/QuantLab-V4.ipynb) · [All versions](../README.md#version-index)
+# Two-stage forecasts and feature selection
 
-[Open the notebook](QuantLab-V3.0.ipynb) · [Setup](../README.md#setup) · [V2.7](../version-02/QuantLab-V2.7.ipynb) · [Data](../version-02/docs/README.md)
+**[V3.0 · Two stages](QuantLab-V3.0.ipynb)** · [V3.1 · Feature selection](V3.1.md) · [V3.2 · Longer horizons](V3.2.md) · [Setup](#training-and-reproduction)
 
-**Keep V2.7 as the five-minute benchmark.** V3 made 1,609 fewer correct calls on the later 217,744 moves. The difference was −0.74 percentage points, with a descriptive 95% range of −1.23 to −0.27 points when resampling whole expiries. Neither version showed positive net results under the shared cost assumptions in either weekly replay.
+**V2.7 remained the stronger five-minute benchmark.** V3.0 made 1,609 fewer correct calls on 217,744 matched moves. The difference was −0.74 percentage points. Resampling whole expiries gave a descriptive 95% range from −1.23 to −0.27 points. Both models lost money after simulated costs in both weekly replays.
 
 On the 126 later sessions, V2.7 Standard scored **53.26%** and V3 Forced scored **52.52%** on identical five-minute moves. Their estimated net changes per traded unit were −₹1.251 and −₹1.218. V3 Policy called 0.35% of eligible minutes and made 139 simulated trades. It lost an estimated ₹2.23 per traded unit.
 
@@ -100,3 +100,7 @@ Leave `USE_PRIVATE=False` to reproduce the public study. To supply authorized da
 For comparable scenarios, all dates use 0.15% sell-side STT on premium, 0.003% buy-side stamp duty, ₹10 per crore SEBI fees each side and 18% GST on modeled service charges. [NSE levies](https://www.nseindia.com/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies) Exchange and IPFT charges total ₹3,553 per crore of premium each side. [NSE circular FA73061](https://nsearchives.nseindia.com/content/circulars/FA73061.pdf)
 
 Assume ₹0.60 round-trip brokerage before GST and ₹0.20 slippage per unit. The `flat_010` column reproduces the older ₹0.10 cost scenario separately. Missing entry or exit pairs are counted and excluded from measured returns. Ratios without losses or trades are undefined. No trades give zero total.
+
+---
+
+[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)

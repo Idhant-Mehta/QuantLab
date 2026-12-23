@@ -1,8 +1,10 @@
-# QuantLab · Price and direction experiments
+[QuantLab](../../README.md) / [Research index](../../README.md#version-index) / **V2.4–2.5 · Archive**
 
-[Home](../../README.md) · [Version 02](../README.md) · [Open V2.5](QuantLab-V2.5.ipynb) · [Open V2.4](QuantLab-V2.4.ipynb) · [Setup](../../README.md#setup)
+# Price error and selective accuracy
 
-[V2.7](../QuantLab-V2.7.ipynb) is the current five-minute direction notebook. The experiments here preserve earlier comparisons.
+**[Open V2.5](QuantLab-V2.5.ipynb)** · [Open V2.4](QuantLab-V2.4.ipynb) · [Results](#before-and-after) · [Setup](../../README.md#run-the-archived-studies)
+
+Choose **V2.5** to compare price forecasts with a dedicated direction classifier. Choose **V2.4** to see how confidence thresholds change the share of predictions made. For the later five-minute benchmark, see [V2.7](../README.md).
 
 ## V2.5 price study
 
@@ -101,3 +103,7 @@ The 53 additional expiry files span August 3, 2023 through August 1, 2024. Their
 | `delayed_costs.csv` | One-minute entry delay with a five-minute hold and hypothetical costs of ₹0.10 and ₹0.50 per unit |
 
 The chart on this page is a snapshot of the saved run. Retraining replaces the local output files.
+
+---
+
+[Project home](../../README.md) · [Main notebook](../../version-04/QuantLab-V4.ipynb) · [Data guide](../../version-02/docs/README.md)

@@ -1,10 +1,10 @@
-# QuantLab · Price forecasts from one contract
+[QuantLab](../README.md) / [Research index](../README.md#version-index) / **V1 · Archive**
 
-> Archived research · [Current V4 notebook](../version-04/QuantLab-V4.ipynb) · [All versions](../README.md#version-index)
+# Can a model beat the last traded price?
 
-[Home](../README.md) · [Open the notebook](QuantLab.ipynb) · [Setup](../README.md#setup) · [Larger price study](../version-02/experiments/QuantLab-V2.5.ipynb)
+**[Open V1](QuantLab.ipynb)** · [Test results](#test-results) · [Offline inputs](data/) · [Setup](../README.md#run-the-archived-studies)
 
-Can a trained model predict a NIFTY call premium more accurately than simply carrying the last close forward? This revision lets **last price** win selection. The original five-date [comparison](notebook_models/comparison.csv) showed lower last-price error at five and fifteen minutes even though a trained algorithm was selected. The revised run uses three dates for selection and two for interval calibration, so its validation numbers differ.
+Ridge reduced one-minute mean absolute error by **₹0.0015** per unit. At five and fifteen minutes, repeating the last close won model selection. The 13 bundled JSON files let you reproduce this comparison offline.
 
 ## A five-minute forecast in context
 
@@ -73,3 +73,11 @@ Use section 9 after running the setup and model cells. Put new data in a `versio
 | `test_dates.csv`, `test_contracts.csv`, `test_contract_dates.csv` | Price and coverage audits |
 
 Load only trusted bundles. For persistence the saved estimator is `None` and the notebook returns the observed close directly.
+
+## Why the selection rule changed
+
+The [original comparison](notebook_models/comparison.csv) selected a trained algorithm even when the last price had lower validation error. This revision lets the last price win. It uses three dates for selection and two for calibration.
+
+---
+
+[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)

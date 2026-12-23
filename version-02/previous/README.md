@@ -1,8 +1,10 @@
-# QuantLab · Earlier experiments
+[QuantLab](../../README.md) / [Research index](../../README.md#version-index) / **V2 pilot–2.2 · Archive**
 
-[Home](../../README.md) · [Version 02](../README.md) · [Latest experiment](../experiments/README.md) · [Setup](../../README.md#setup)
+# How much does more history help?
 
-Each notebook runs independently. The pilot works offline using the original data. The other three share the [verified market data cache](../docs/README.md#dataset-and-reproducibility).
+**[Open the offline pilot](QuantLab-V2.ipynb)** · [V2.2 results](#v22-results) · [Next studies](../experiments/README.md) · [Setup](../../README.md#run-the-archived-studies)
+
+Start with the pilot to use the original data offline. The other three notebooks run independently and share a [verified market data cache](../docs/README.md#dataset-and-reproducibility).
 
 | Open notebook | Research question | Details |
 |---|---|---|
@@ -96,3 +98,7 @@ Price error covers 34,900 forecasts. Direction accuracy excludes 311 unchanged p
 The longer call history produced the smallest price error. Its advantage over the current price was less than one paisa per forecast. The uncertainty interval across days includes zero. Version 01 remains the reference for saved models.
 
 The [data request](../docs/data-request.md) lists the next inputs to seek, including timestamped bid and ask prices, sizes, and data availability times. A fresh test period is needed to confirm any changes.
+
+---
+
+[Project home](../../README.md) · [Main notebook](../../version-04/QuantLab-V4.ipynb) · [Data guide](../../version-02/docs/README.md)

@@ -1,14 +1,13 @@
-# QuantLab V4.0 · NIFTY options
+[QuantLab](../README.md) / [Research index](../README.md#version-index) / **V4 · Archived dashboard**
 
-> Archived research · [Current V4 notebook](../version-04/QuantLab-V4.ipynb) · [All versions](../README.md#version-index) · [Original V4 notebook](QuantLab-V4.ipynb)
->
-> This dashboard uses the original three-model implementation. The current V4 notebook can prepare the shared data cache. Train this dashboard separately to create its own bundles.
+# Interactive NIFTY options replay
 
-The retired regime studies remain in Git history. Open [V5](https://github.com/Idhant-Mehta/QuantLab/blob/aba280be98c1165877efb2d7f937a40b51ff332c/version-05/QuantLab-V5.ipynb) or [V6](https://github.com/Idhant-Mehta/QuantLab/blob/aba280be98c1165877efb2d7f937a40b51ff332c/version-06/QuantLab-V6.ipynb) to review their saved results.
+**[Run locally](#run-locally)** · [Presentation guide](#three-minute-presentation) · [Upload CSV](#upload-a-slice) · [Original notebook](QuantLab-V4.ipynb) · [Report](models/v4_report.json)
 
-[Open the local dashboard](http://127.0.0.1:8000) · [Evaluation JSON](models/v4_report.json) · [Data guide](../version-02/docs/README.md#dataset-and-reproducibility)
+Replay historical candles, reveal the outcome and inspect simulated trading costs. The dashboard uses the original three-model implementation and has no order execution. Neither calibration window supported a profitable cutoff with enough examples.
 
-The strongest result was predicting **how wide the next 30 minutes of option prices would be**. Mean absolute range error fell 28.4% versus repeating the last 30-minute range. Neither calibration window supported a profitable trading cutoff with enough examples. V4 is a research demo with no order execution.
+> [!IMPORTANT]
+> Prepare the shared data with the [current V4 notebook](../version-04/QuantLab-V4.ipynb), then train the dashboard separately. Open the [local dashboard](http://127.0.0.1:8000) after the server starts.
 
 ## Run locally
 
@@ -92,3 +91,11 @@ Repeat the aligned spot values for every contract at that minute. No labels are 
 5. **150–180 seconds** — Open Research audit. Explain the repeated dates, 18 replay sessions and why the strongest directional score still failed the trading filter.
 
 The slider covers 25 complete scheduled calls from the final test block. Opening expansion and midday chop are handpicked by outcome for illustration. The third bookmark uses the largest bullish or bearish score. None are independent validation. Each forecast uses only bars through the selected minute. The reveal fetches a separate 31-bar path including the one-minute execution lag. The purple endpoint band uses the calibration 80th percentile of absolute terminal change divided by trailing range, scaled by the current trailing range. Its square-root interpolation is illustrative. The 79.68% coverage figure belongs only to Engine A's range-size interval. The replay Parquet files are generated locally by the training runner.
+
+## Historical notebooks
+
+The retired regime studies remain in Git history. Open [V5](https://github.com/Idhant-Mehta/QuantLab/blob/aba280be98c1165877efb2d7f937a40b51ff332c/version-05/QuantLab-V5.ipynb) or [V6](https://github.com/Idhant-Mehta/QuantLab/blob/aba280be98c1165877efb2d7f937a40b51ff332c/version-06/QuantLab-V6.ipynb) to review their saved results.
+
+---
+
+[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)

@@ -1,10 +1,16 @@
-# QuantLab V4 · Historical range and volatility
+[QuantLab](../README.md) / **V4 · Main study**
 
-[Open notebook](QuantLab-V4.ipynb) · [Report](models/v4_report.json) · [Data guide](../version-02/docs/README.md)
+# Forecasting NIFTY option range and volatility
 
-The [notebook](QuantLab-V4.ipynb) includes the model functions and their saved outputs. Open sections 5 and 6 for the four charts. The notebook also verifies the input files and rechecks predictions after reloading both bundles.
+**[Open the notebook](QuantLab-V4.ipynb)** · [Run locally](../README.md#setup) · [Evaluation JSON](models/v4_report.json) · [Timing rules](#data-and-timing)
 
-To rerun, follow the [project instructions](../README.md), or use `python run_v4.py` from this directory with the local data already in place. Both paths refresh the two local bundles, example CSV and evaluation JSON. Use `python -m unittest -v` after training. Only the JSON report is tracked in `models/`.
+The strongest result was the **30-minute range forecast**. Mean absolute error fell by 28.44% across 14,982 observations. Sections 5 and 6 of the notebook show the saved charts and a historical example.
+
+## Reading the intervals
+
+![Observed coverage by expiry group for the 80% and 90% targets](docs/coverage.png)
+
+The 80% interval covered **79.68%** of observed ranges. The 90% interval covered **88.55%**. These percentages describe how often the forecast interval contained the size of the move from low to high. They say nothing about which price came first.
 
 ## Replay results
 
@@ -41,3 +47,13 @@ A regressor predicts the change from current annualized Black–Scholes IV. The 
 - Inputs are completed one-minute bars stamped at bar open in IST. Decision time is bar close.  The entry proxy is the next close. IV and valuation use the close 15 minutes after entry. Range and realized volatility use 30 minutes after entry. Gaps break rolling windows.
 - The research grid uses every fifth minute after 30 minutes of history and a minimum premium of ₹5. The 662,964 input option bars yielded 105,193 eligible rows over 126 sessions. Features exclude future outcomes.
 - The first replay used 19 training, four calibration and three test expiry groups. The second used 22, four and two respectively. Earlier outcomes are available to the later fold. No test row tunes its own model. The saved bundles correspond to the final fold.
+
+## Reproduce the results
+
+Follow the [setup guide](../README.md#setup). With the cache ready, run `python run_v4.py` from this folder. Both training paths refresh two model bundles, a sample CSV and the evaluation JSON. The notebook checks predictions after reloading the bundles. Only the JSON report is tracked in `models/`.
+
+Run `python -m unittest -v` to check the implementation. Before training, the feature tests use generated bars.
+
+---
+
+[Project home](../README.md) · [Main notebook](../version-04/QuantLab-V4.ipynb) · [Data guide](../version-02/docs/README.md)

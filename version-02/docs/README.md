@@ -1,6 +1,15 @@
-# QuantLab · Data and methods
+[QuantLab](../../README.md) / [Research index](../../README.md#version-index) / **Data guide**
 
-[Home](../../README.md) · [Version 02](../README.md) · [Pandas examples](#learn-the-data-in-v23) · [Data request](data-request.md)
+# Market data and reproducibility
+
+**[Prepare V4](#v4)** · [Earlier versions](#earlier-versions) · [Checksums](v26-inputs.json) · [Pandas examples](#learn-the-data-in-v23) · [Model review](#model-review-inputs) · [Data request](data-request.md)
+
+| Study | Required inputs | First step |
+| --- | --- | --- |
+| V4 | Spot index and 28 expiries, about 100 MB | Set `DOWNLOAD_MISSING = True` in the [main notebook](../../version-04/QuantLab-V4.ipynb) |
+| V1 and V2 pilot | 13 local JSON files | [Inspect the bundled files](../../version-01/data/) |
+| V2.7 | 256 files, about 914 MB | Run the [V2.7 setup cells](../QuantLab-V2.7.ipynb) |
+| Model review | V2.7 plus five expiries | [Get the extra files](#model-review-inputs) |
 
 ## Dataset and reproducibility
 
@@ -72,3 +81,7 @@ The [standalone regime study](../../QuantLab-Model-Review.ipynb) used the full V
 [2025-10-28.parquet](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m/resolve/0f4800e43e6f96cec0794369d78eb4d3c4211ef5/options/NIFTY/2025-10-28.parquet) · [2025-11-11.parquet](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m/resolve/0f4800e43e6f96cec0794369d78eb4d3c4211ef5/options/NIFTY/2025-11-11.parquet) · [2025-11-18.parquet](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m/resolve/0f4800e43e6f96cec0794369d78eb4d3c4211ef5/options/NIFTY/2025-11-18.parquet) · [2026-06-09.parquet](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m/resolve/0f4800e43e6f96cec0794369d78eb4d3c4211ef5/options/NIFTY/2026-06-09.parquet) · [2026-07-07.parquet](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m/resolve/0f4800e43e6f96cec0794369d78eb4d3c4211ef5/options/NIFTY/2026-07-07.parquet)
 
 Run the study from the project root. It verifies all 261 files against the [V2.7 checksums](v26-inputs.json) and the [five extra checksums](review-extra.json). Some files only contribute to the cache inventory. The analysis filters its weekly pairs through 2 June 2026 and skips gaps longer than eight days.
+
+---
+
+[Project home](../../README.md) · [Main notebook](../../version-04/QuantLab-V4.ipynb) · [Data guide](../../version-02/docs/README.md)
