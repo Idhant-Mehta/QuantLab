@@ -1,6 +1,6 @@
 # QuantLab · NIFTY call option forecasting
 
-[Open V3.0](version-03/QuantLab-V3.0.ipynb) · [Compare with V2.7](version-03/README.md#five-minute-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
+[Open V3.1](version-03/QuantLab-V3.1.ipynb) · [Feature comparison](version-03/V3.1.md) · [Open V3.0](version-03/QuantLab-V3.0.ipynb) · [Compare with V2.7](version-03/README.md#five-minute-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
 
 QuantLab uses one-minute market data to forecast **the price of a NIFTY call option** and **whether its premium will rise or fall**. Each Jupyter notebook includes the code, explanations and saved results. You can read them on GitHub without installing Python.
 
@@ -8,6 +8,7 @@ QuantLab uses one-minute market data to forecast **the price of a NIFTY call opt
 
 | I want to… | Notebook | Guide |
 |---|---|---|
+| Compare feature subsets | [V3.1 · Direct classifier](version-03/QuantLab-V3.1.ipynb) | [Feature selection and results](version-03/V3.1.md) |
 | Run the two-stage experiment | [V3.0 · Five, fifteen and thirty minutes](version-03/QuantLab-V3.0.ipynb) | [Accuracy and trading simulations](version-03/README.md) |
 | Run the five-minute benchmark | [V2.7 · Five-minute classifier](version-02/QuantLab-V2.7.ipynb) | [Accuracy and tradeoffs](version-02/README.md#v27-results) |
 | Test price models against the last price | [V2.5 · Price and direction](version-02/experiments/QuantLab-V2.5.ipynb) | [218-session test](version-02/experiments/README.md#v25-price-study) |
@@ -16,9 +17,13 @@ QuantLab uses one-minute market data to forecast **the price of a NIFTY call opt
 | Forecast a premium five minutes ahead | [V2.1 · Price and probability](version-02/previous/QuantLab-V2.1.ipynb) | [Price errors](version-02/previous/README.md#v21-results) |
 | Run a first experiment offline | [V1 · One, five and fifteen minutes](version-01/QuantLab.ipynb) | [Worked forecast](version-01/README.md#a-five-minute-forecast-in-context) |
 
-**Start with V3.0** and choose **Restart Kernel and Run All Cells**. Section 7 compares the strategies and section 9 reports three-class metrics. The notebook reuses the V2 cache and requires about 918 MB of verified public data.
+**Start with V3.0** and choose **Restart Kernel and Run All Cells**. Then run V3.1 for feature selection. In V3.0, section 7 compares the strategies and section 9 reports three-class metrics. The notebook reuses the V2 cache and requires about 918 MB of verified public data.
 
 ## Latest findings
+
+V3.1 retained **25 of 48 inputs**. On the 126 later sessions, full-coverage five-minute accuracy was **52.78%**. Relative to the otherwise identical 48-input control, the change was +0.04 percentage points and +0.098 rupees per traded unit after estimated costs. [See all three versions](version-03/V3.1.md).
+
+### V3.0 comparison
 
 **Keep V2.7 as the five-minute benchmark.** V3 made 1,609 fewer correct calls on the later 217,744 moves. The difference was −0.74 percentage points, with a descriptive 95% range of −1.23 to −0.27 points when resampling whole expiries. Neither version showed positive net results under the shared cost assumptions in either weekly replay.
 
