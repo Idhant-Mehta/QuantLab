@@ -2,11 +2,15 @@
 
 [Home](../../README.md) · [Version 02](../README.md) · [Open V2.5](QuantLab-V2.5.ipynb) · [Open V2.4](QuantLab-V2.4.ipynb) · [Setup](../../README.md#setup)
 
+[V2.7](../QuantLab-V2.7.ipynb) is the current five-minute direction notebook. The experiments here preserve earlier comparisons.
+
 ## V2.5 price study
 
-[Open the current notebook](QuantLab-V2.5.ipynb) to train and compare one-, five- and fifteen-minute forecasts. The first 168 dates initialize training, 95 dates provide four rolling validation folds, 47 calibrate intervals and 218 test the frozen settings. Data come from the [public archive](../docs/README.md#dataset-and-reproducibility). Each validation fold keeps all strikes of an expiry together.
+[Open the V2.5 notebook](QuantLab-V2.5.ipynb) to train and compare one-, five- and fifteen-minute forecasts. The first 168 dates initialize training, 95 dates provide four rolling validation folds, 47 calibrate intervals and 218 test the frozen settings. Data come from the [public archive](../docs/README.md#dataset-and-reproducibility). Each validation fold keeps all strikes of an expiry together.
 
 Price selection uses average daily absolute error. The new input set adds 12 measures of relative price moves, activity and candle shape. For direction the notebook compares a dedicated classifier with the sign of the best trained price forecast using validation accuracy on moving prices. Both methods predict every eligible row.
+
+**Evaluation note.** The V2.5 trading example requires the price target to be present even though the delayed entry and exit use different minutes. V2.6 separates those eligibility checks. V2.5 can also use an older open-interest observation when a strike leaves the opening band. V2.6 omits this input and selects direction independently of price error.
 
 ## Before and after
 

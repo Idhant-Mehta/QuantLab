@@ -13,7 +13,14 @@ The external data notebooks use [TradeMarkk's India Index & Options 1-minute OHL
 | [V2.1](../previous/QuantLab-V2.1.ipynb) | 58 option files and spot | 207 MB |
 | [V2.2](../previous/QuantLab-V2.2.ipynb) and [V2.3](../QuantLab-V2.3.ipynb) | 91 option files including the two later expiries, plus spot | 340 MB |
 | [V2.4](../experiments/QuantLab-V2.4.ipynb) | 145 option files and spot | 517 MB |
+| [V2.6](../QuantLab-V2.6.ipynb) and [V2.7](../QuantLab-V2.7.ipynb) | 255 expiry files and spot across three spans between June 2021 and May 2026 | 914 MB |
 | [V2.5](../experiments/QuantLab-V2.5.ipynb) | 111 earlier option files and spot, June 2021 to July 2023 | 409 MB |
+
+V2.7 uses the same 256 pinned files as V2.6 and checks the [V2.6 daily reference](v26-five-minute-reference.csv) before comparing results. To regenerate that reference after running V2.6, keep the first eight columns of `results/v2.6/daily.csv` in their original order. No fitted V2.6 model is required to run V2.7. The archived periods have been used in earlier studies.
+
+V2.6 uses a [pinned SHA-256 manifest](v26-inputs.json) and a [frozen V2.5 reference](v25-five-minute-reference.csv). The reference contains 344 daily records. Each includes counts and a digest of sorted contract keys, prices and targets, without the raw bars. The first 218 dates come from the V2.5 five-minute direction export. The other 126 use the same saved V2.5 classifier on later data with its original 38 feature definitions. Every V2.6 run checks the digests before comparing results.
+
+The archive has gaps, including October–November 2025. The notebook processes the three spans separately. It covers 1,201 sessions in all. The two July 2026 dates reviewed in V2.4 are outside the V2.6 replay.
 
 V2.5 uses spot, calls, puts, volume and the preceding observed session’s closing open interest ratio when available. The study flags missing open interest. It has no synchronized futures, IV, Greeks or bid/ask quotes. See the [data request](data-request.md).
 
