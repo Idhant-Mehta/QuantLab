@@ -1,6 +1,6 @@
 # QuantLab · NIFTY call option forecasting
 
-[Open V2.7](version-02/QuantLab-V2.7.ipynb) · [Compare with V2.6](version-02/README.md#v27-results) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
+[Open V3.0](version-03/QuantLab-V3.0.ipynb) · [Compare with V2.7](version-03/README.md#five-minute-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
 
 QuantLab uses one-minute market data to forecast **the price of a NIFTY call option** and **whether its premium will rise or fall**. Each Jupyter notebook includes the code, explanations and saved results. You can read them on GitHub without installing Python.
 
@@ -8,20 +8,23 @@ QuantLab uses one-minute market data to forecast **the price of a NIFTY call opt
 
 | I want to… | Notebook | Guide |
 |---|---|---|
-| Run the current direction model | [V2.7 · Five-minute classifier](version-02/QuantLab-V2.7.ipynb) | [Accuracy and tradeoffs](version-02/README.md#v27-results) |
+| Run the two-stage experiment | [V3.0 · Five, fifteen and thirty minutes](version-03/QuantLab-V3.0.ipynb) | [Accuracy and trading simulations](version-03/README.md) |
+| Run the five-minute benchmark | [V2.7 · Five-minute classifier](version-02/QuantLab-V2.7.ipynb) | [Accuracy and tradeoffs](version-02/README.md#v27-results) |
 | Test price models against the last price | [V2.5 · Price and direction](version-02/experiments/QuantLab-V2.5.ipynb) | [218-session test](version-02/experiments/README.md#v25-price-study) |
 | Check directional accuracy | [V2.4 · Accuracy and coverage](version-02/experiments/QuantLab-V2.4.ipynb) | [Results and chart](version-02/experiments/README.md#v24-accuracy-test) |
 | Learn pandas and compare classifiers | [V2.3 · Direction models](version-02/QuantLab-V2.3.ipynb) | [Pandas examples](version-02/docs/README.md#learn-the-data-in-v23) |
 | Forecast a premium five minutes ahead | [V2.1 · Price and probability](version-02/previous/QuantLab-V2.1.ipynb) | [Price errors](version-02/previous/README.md#v21-results) |
 | Run a first experiment offline | [V1 · One, five and fifteen minutes](version-01/QuantLab.ipynb) | [Worked forecast](version-01/README.md#a-five-minute-forecast-in-context) |
 
-**For the current model**, open V2.7 and choose **Restart Kernel and Run All Cells**. Section 6 compares the predictions and section 9 tests the saved classifier using candles through noon. Section 10 prints precision, recall, F1 and confusion matrices. For a pandas walkthrough, start at section 1A of V2.3.
+**Start with V3.0** and choose **Restart Kernel and Run All Cells**. Section 7 compares the strategies and section 9 reports three-class metrics. The notebook reuses the V2 cache and requires about 918 MB of verified public data.
 
 ## Latest findings
 
-V2.7 trains one CatBoost classifier on 34 inputs. It uses the past 55 expiries and updates after each five-expiry block. The model produces two decisions at full coverage. Standard uses a fixed cutoff. Balanced adjusts that cutoff using the frequency of rises in the training data.
+**Keep V2.7 as the five-minute benchmark.** V3 made 1,609 fewer correct calls on the later 217,744 moves. The difference was −0.74 percentage points, with a descriptive 95% range of −1.23 to −0.27 points when resampling whole expiries. Neither version showed positive net results under the shared cost assumptions in either weekly replay.
 
-On 126 later sessions, V2.6 scored **53.15%** on moves. V2.7 scored **53.26%** with the standard rule and **52.86%** with the balanced rule. Balanced caught 46.60% of rises versus 28.27% for V2.6. Both periods have been examined before. See [results and uncertainty](version-02/README.md#v27-results) before drawing conclusions.
+On the 126 later sessions, V2.7 Standard scored **53.26%** and V3 Forced scored **52.52%** on identical five-minute moves. Their estimated net changes per traded unit were −₹1.251 and −₹1.218. V3 Policy called 0.35% of eligible minutes and made 139 simulated trades. It lost an estimated ₹2.23 per traded unit.
+
+The tests use estimated costs and recorded closes. [See horizons, comparisons and limitations](version-03/README.md).
 
 ## Setup
 
@@ -53,9 +56,10 @@ Open a notebook, choose the `.venv` Python kernel and select **Restart Kernel an
 | Folder | What lives here |
 |---|---|
 | [version-01/](version-01/) | Original price models, 13 JSON files, saved estimators and test predictions |
-| [version-02/](version-02/) | Current five-minute direction model and earlier classifier comparisons |
+| [version-02/](version-02/) | Five-minute benchmark and earlier classifier comparisons |
+| [version-03/](version-03/) | Two-stage classifier and trading simulations |
 | [experiments/](version-02/experiments/) | V2.5 price, interval and cost study plus V2.4 accuracy and coverage |
 | [previous/](version-02/previous/) | Four earlier studies, from the first pilot to V2.2 |
 | [docs/](version-02/docs/) | Data sources, pandas guide, research references and [next data request](version-02/docs/data-request.md) |
 
-Downloaded V2 data and model files stay local. See [where each run saves its outputs](version-02/README.md#where-to-find-files).
+Downloaded data and fitted V2 and V3 model files stay local. See [where each run saves its outputs](version-02/README.md#where-to-find-files).
