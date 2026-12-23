@@ -7,7 +7,6 @@ import pandas as pd
 
 from features_v4 import MODELS
 from bs_greeks import bs_price_and_greeks, implied_volatility_vec
-from costs_nse_2026 import compute_nse_trade_pnl, get_nifty_lot_size, get_sell_stt_rate
 from features_v4 import FEATURES, OPTIONS, SPOT, build_v4_dataset
 
 
@@ -25,13 +24,6 @@ class ReplayTests(unittest.TestCase):
         px = bs_price_and_greeks(spot, strikes, years, .065, reference, calls)["price"]
         np.testing.assert_allclose(implied_volatility_vec(px, spot, strikes, years, calls), reference, atol=1e-6)
         self.assertTrue(np.isnan(implied_volatility_vec([0, 25000], spot, strikes, years, calls)).all())
-
-    def test_costs(self):
-        np.testing.assert_equal(get_nifty_lot_size(["2025-12-30", "2026-01-06"]), [75, 65])
-        np.testing.assert_equal(get_sell_stt_rate(["2026-03-31", "2026-04-01"]), [.001, .0015])
-        r = compute_nse_trade_pnl(["2026-04-01"], [110], [100], [-1])
-        self.assertAlmostEqual(r["net_per_unit"], 10 - (.165 + .003 + 1.18*(40/65 + .0003563*210) + .3))
-        self.assertIsNone(compute_nse_trade_pnl(["2026-04-01"], [110], [100], [0])["net_per_unit"])
 
     def test_prefix_invariance(self):
         cutoff = self.raw.timestamp.max() - pd.Timedelta(minutes=90)
@@ -58,14 +50,23 @@ class ReplayTests(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(len(self.report["by_expiry"]), self.report["test_expiries"])
-        slots = pd.read_csv(MODELS / "replay.csv", parse_dates=["timestamp"])
-        self.assertLessEqual(slots.groupby(slots.timestamp.dt.date).size().max(), 8)
-        self.assertTrue(slots.timestamp.diff().dropna().ge(pd.Timedelta(minutes=40)).all())
         for fold in self.report["folds"]:
             self.assertLess(fold["train_through"], fold["calibration_through"])
             self.assertLess(fold["calibration_through"], fold["test_through"])
-            if fold["threshold"] is None:
-                self.assertEqual(fold["metrics"]["pnl"]["trades"], 0)
+            self.assertNotIn("classification", fold["metrics"])
+            self.assertTrue(0 <= fold["metrics"]["coverage"] <= 100)
 
+    def test_option_groups(self):
+        sides = self.report["by_type"]
+        self.assertEqual(set(sides), {"CE", "PE"})
+        overall = self.report["test"]
+        self.assertEqual(sum(s["range_rows"] for s in sides.values()), overall["range_rows"])
+        for key in ("range_mae", "coverage", "coverage90", "width", "width90"):
+            weighted = sum(s[key] * s["range_rows"] for s in sides.values())
+            self.assertAlmostEqual(weighted / overall["range_rows"], overall[key])
 
-    
+    def test_interval_ordering(self):
+        for group in [*self.report["by_expiry"].values(), *self.report["by_type"].values()]:
+            self.assertLessEqual(group["coverage"], group["coverage90"])
+            self.assertLessEqual(group["coverage90"], 100)
+            self.assertLessEqual(group["width"], group["width90"])
