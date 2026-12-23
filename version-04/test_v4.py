@@ -1,4 +1,4 @@
-"""Run after training with python -m unittest -v."""
+"""Check V4 on a clean checkout or with the sample produced by training."""
 import json
 import unittest
 
@@ -10,10 +10,30 @@ from bs_greeks import bs_price_and_greeks, implied_volatility_vec
 from features_v4 import FEATURES, OPTIONS, SPOT, build_v4_dataset
 
 
+def sample_bars():
+    sample = MODELS / "example.csv"
+    if sample.is_file():
+        return pd.read_csv(sample, parse_dates=["timestamp"])
+    # Offline test fixture only. Keep both sides of the chain and a full lookback.
+    t = np.arange(180)
+    spot = 23900 + 8 * np.sin(t / 10)
+    frames = []
+    for side, sign in (("CE", 1), ("PE", -1)):
+        price = 150 + sign * (spot - 23900) / 2 + np.cos(t / 5)
+        frames.append(pd.DataFrame({
+            "timestamp": pd.date_range("2026-05-27 09:15", periods=len(t), freq="min"),
+            "expiry": "2026-06-02", "strike": 23900, "option_type": side,
+            "open": price, "close": price, "high": price + 1, "low": price - 1,
+            "volume": 1000 + t, "open_interest": 2000 + t,
+            "spot_close": spot, "spot_high": spot + 1, "spot_low": spot - 1,
+        }))
+    return pd.concat(frames, ignore_index=True)
+
+
 class ReplayTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.raw = pd.read_csv(MODELS / "example.csv", parse_dates=["timestamp"])
+        cls.raw = sample_bars()
         cls.full = build_v4_dataset(cls.raw[OPTIONS], cls.raw[SPOT])
         cls.report = json.loads((MODELS / "v4_report.json").read_text())
 

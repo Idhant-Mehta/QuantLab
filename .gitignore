@@ -13,3 +13,7 @@ incoming/
 /version-03/private/
 /version-04/models/*
 !/version-04/models/v4_report.json
+/version-04-legacy/models/*
+!/version-04-legacy/models/v4_report.json
+*.joblib
+.ruff_cache/

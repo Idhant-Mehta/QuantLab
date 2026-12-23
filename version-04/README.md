@@ -2,7 +2,9 @@
 
 [Open notebook](QuantLab-V4.ipynb) · [Report](models/v4_report.json) · [Data guide](../version-02/docs/README.md)
 
-Run the notebook using the [project instructions](../README.md), or run `python run_v4.py` from this directory. Both paths refresh the two local bundles, example CSV and evaluation JSON. Use `python -m unittest -v` after training. Only the report is tracked.
+The [notebook](QuantLab-V4.ipynb) includes the model functions and their saved outputs. Open sections 5 and 6 for the four charts. The notebook also verifies the input files and rechecks predictions after reloading both bundles.
+
+To rerun, follow the [project instructions](../README.md), or use `python run_v4.py` from this directory with the local data already in place. Both paths refresh the two local bundles, example CSV and evaluation JSON. Use `python -m unittest -v` after training. Only the JSON report is tracked in `models/`.
 
 ## Replay results
 
