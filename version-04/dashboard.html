@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuantLab · NIFTY options</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182537;--sub:#58697e;--line:#dce3eb;--blue:#215ae3;--sea:#008574;--red:#c74d5b}
+body{margin:0;background:#f4f6f9;color:var(--ink);font:14px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#101e33;color:white}
+nav,main{margin:auto;max-width:1344px;padding:0 4vw}
+nav,.row,.end,.tabs,.brand,.tag,.actions{display:flex;align-items:center;gap:12px}
+nav{height:70px;gap:50px}
+.brand{font-size:22px;font-weight:650;letter-spacing:-.9px;gap:9px}
+.brand small{font-size:11px;background:#263953;color:#b9d3ff;letter-spacing:.6px;padding:2px 6px;border-radius:5px}
+.tabs{height:100%;gap:28px}
+button,a,select{cursor:pointer;border-radius:7px;border:1px solid #cfd9e4;color:inherit;background:white;text-decoration:none;font:600 13px 'Segoe UI',Arial;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,a:hover,select:hover{border-color:var(--blue);color:var(--blue)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;height:100%;padding:4px 0 0;color:#acc0d7;font-size:14px}
+.tabs button.active,.tabs button:hover{color:white;border-color:#65a6ff}
+.local{margin-left:auto;color:#c2cedf;font-size:13px;white-space:nowrap}
+.local:before{content:"";display:inline-block;background:#51d7b7;width:7px;height:7px;margin-right:8px;border-radius:50%}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{color:white;background:#1544bd}
+main{padding-top:27px;padding-bottom:26px}
+.end{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:29px;letter-spacing:-1.05px;font-weight:650}
+h2{font-size:17px;letter-spacing:-.35px;font-weight:640}
+p,.sub,small,footer{color:var(--sub)}
+p{font-size:13px}
+.top{margin-bottom:21px}
+.tag,.pill{font-size:11px;line-height:1.7;letter-spacing:.4px;font-weight:650;padding:2px 8px;border-radius:5px;background:#e9effe;color:#305dc4}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px;box-shadow:0 2px 3px #22375b04;min-width:0}
+#quote{grid-column:span 2}
+select{font-size:14px;padding:7px 9px;max-width:100%}
+.switch{display:flex;padding:3px;background:#f0f3f8;border-radius:7px}
+.switch button{padding:6px 12px;background:none;border:0;color:var(--sub);border-radius:5px}
+.switch button.active{color:var(--blue);background:white;box-shadow:0 1px 4px #22375b20}
+#stamp{font-size:12px}
+.value{font-size:28px;font-weight:620;letter-spacing:-1px;line-height:1.25}
+#price{font-size:34px}
+#quote .prices{margin:14px 0 0;gap:10px;align-items:baseline}
+#change{font-weight:600;font-size:13px}
+#chart{height:199px;position:relative;margin-top:5px}
+canvas{width:100%;height:100%;display:block}
+#tooltip{position:absolute;top:3px;background:#182537;color:white;box-shadow:0 3px 7px #162b4e20;border-radius:6px;padding:6px 11px;pointer-events:none;font-size:12px}
+hr{height:1px;background:#e6ebf1;border:0;margin:15px 0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin:13px 0 0}
+dt,.caption{font-size:12px;color:var(--sub)}
+dd{font-size:16px;font-weight:600;margin:2px 0 0}
+.letter{background:#e7efff;color:var(--blue);border-radius:7px;font-size:14px;font-weight:700;display:inline-grid;place-items:center;width:28px;height:28px}
+.b{background:#eeeaff;color:#6b4ed5}.c{background:#dff6f2;color:var(--sea)}
+.horizon{font-size:12px;color:var(--sub);margin-left:auto}
+.metric{margin:16px 0 13px;display:flex;align-items:baseline;gap:9px}
+.track{display:flex;overflow:hidden;border-radius:5px;height:8px;margin:12px 0 8px;background:#edf2fa}
+.range{background:#aac8ff;height:9px;border-radius:7px;position:relative;margin:19px 3px 9px}
+.range:before,.range:after,.range i{content:"";position:absolute;height:17px;width:4px;top:-4px;background:var(--blue);border-radius:3px}
+.range:after{right:0}
+.range i{width:8px;border:2px solid white;box-shadow:0 0 0 1px var(--blue)}
+.labels{font-size:12px;gap:5px}
+.line{margin-top:8px;font-size:13px;color:var(--sub)}
+.line b{color:var(--ink);font-weight:600}
+.note{font-size:12px;margin-top:14px}
+.none{color:#915514;background:#fff3dc}
+footer{font-size:12px;padding:19px 0}
+footer button{background:none;border:0;padding:0;color:var(--blue)}
+#message{margin-bottom:15px;background:#e7effe;color:var(--blue);padding:10px 16px;border-radius:6px}
+#message.error{color:#a4353e;background:#fff1f1}
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:12px;font-size:13px;white-space:nowrap}
+th,td{padding:10px;border-bottom:1px solid #e6ebf1}
+th{font-weight:550;color:var(--sub);background:#f6f8fb}
+tr:last-child td{border:0}
+.scroll{overflow:auto}
+#audit .card{margin-bottom:17px}
+#audit .card p{margin-top:9px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.grid{gap:12px}.card{padding:16px}.row{gap:8px}.labels,.line{font-size:11px}.horizon{font-size:11px}.metric{flex-wrap:wrap}.actions{gap:6px}nav,main{padding-left:2.5vw;padding-right:2.5vw}}
+@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.grid>.card:last-child{grid-column:span 2}#quote{grid-column:span 2}.top{align-items:flex-start;flex-wrap:wrap}.local{display:none}nav{justify-content:space-between;gap:12px}.tabs{gap:14px}.card>.end{flex-wrap:wrap}.metric{margin:12px 0}.line,.labels{font-size:12px}}
+@media(max-width:570px){.grid{display:block}.card{margin-bottom:13px}main{padding:19px 14px}nav{padding:0 14px;flex-wrap:wrap;height:auto;gap:4px;padding-top:10px}.tabs{height:41px;gap:23px}.row{flex-wrap:wrap}.top{gap:13px}.actions{flex-wrap:wrap}h1{font-size:24px}.brand{font-size:20px}#stamp{width:100%}footer{flex-wrap:wrap}.actions>*{font-size:12px;padding:9px 10px}}
+</style></head>
+<body>
+<header><nav>
+<div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2e67ef"/><path d="M6 22L13 13L18 18L26 8" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M19 8H26V15" stroke="#8cffe2" stroke-width="3"/></svg>QuantLab <small>V4.0</small></div>
+<div class="tabs"><button class="active" id="exploreBtn">Explorer</button><button id="backBtn">Backtest</button><button id="auditBtn">Research audit</button></div>
+<span class="local">Local research</span></nav></header>
+<main>
+<div id="message" role="status">Scoring historical NIFTY contracts…</div>
+<section id="explore" hidden>
+<div class="end top"><div><div class="row"><h1>NIFTY 50 options</h1><span class="tag" id="source">Historical replay</span></div>
+<p id="details"></p></div>
+<div class="actions"><button id="reset" hidden>All contracts</button><a href="/sample.csv" download><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v9M4 6l4 4 4-4M2 11v3h12v-3"/></svg>Sample CSV</a>
+<button class="primary" id="upload"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M8 11V2M4 6l4-4 4 4M2 11v3h12v-3"/></svg>Upload CSV / Parquet</button>
+<input type="file" id="file" accept=".csv,.parquet" hidden></div></div>
+<div class="card end top" style="flex-wrap:wrap;gap:14px"><div><h2 id="headline" style="color:#986210"></h2><p id="costHint"></p></div><div><h2 id="validation"></h2><p id="sampleSize"></p></div></div>
+<div class="actions top" style="flex-wrap:wrap"><b>Demo</b><button id="opening">Opening expansion</button><button id="midday">Midday chop</button><button id="strongest">Strongest directional score</button><small>Selected historical examples</small></div>
+<div class="grid">
+<div class="card" id="quote">
+<div class="end"><div class="row"><select id="strike" aria-label="Strike"></select><div class="switch"><button id="CE">Call</button><button id="PE">Put</button></div></div><span class="sub" id="stamp"></span></div>
+<div class="row prices"><span class="value" id="price"></span><span id="change"></span><span class="caption">since first bar</span></div>
+<p id="context"></p><div id="chart"><canvas id="plot" aria-label="Intraday option premium in rupees"></canvas><span id="tooltip" hidden></span></div>
+<div id="replayControls" hidden><div class="end"><input type="range" id="slider" aria-label="Replay example" min="0" style="width:48%"><button class="primary" id="reveal">Reveal actual</button></div><p class="note" style="color:#7550c0">Purple band · 80% target for the final close only. Intermediate shading is illustrative. One-minute entry lag + 30 min.</p><p class="tag" id="outcome" hidden></p></div>
+</div>
+<div class="card"><div class="end"><h2>Contract snapshot</h2><span class="pill" id="money"></span></div>
+<dl id="snapshot"></dl><hr><h2>Median range drivers</h2><p>CatBoost SHAP · contribution in ₹</p><div id="drivers"></div><hr><h2>Greeks</h2><dl id="greeks"></dl></div>
+<div class="card"><div class="row"><span class="letter">A</span><h2>Premium range</h2><span class="horizon">30 min</span></div>
+<div class="metric"><span class="value" id="median"></span><p>median high − low</p></div>
+<div class="range"><i id="mid"></i></div><div class="end labels" id="quantiles"></div><hr>
+<div class="end line">Calibrated 80% interval<b id="band"></b></div><div class="end line">Realized volatility forecast<b id="rv"></b></div></div>
+<div class="card"><div class="row"><span class="letter b">B</span><h2>IV &amp; value</h2><span class="horizon">15 min</span></div>
+<div class="metric"><span class="value" id="iv"></span><p>forecast IV</p></div>
+<div class="end line">Theoretical premium<b id="fair"></b></div><div class="end line">Market − theoretical<b id="gap"></b></div>
+<hr><p class="note">Assumes spot stays flat. The gap includes time decay and is not a trading signal.</p></div>
+<div class="card"><div class="row"><span class="letter c">C</span><h2>Market regime</h2><span class="horizon">30 min</span></div>
+<div class="metric"><span class="value" id="state"></span><span class="pill none" id="signal"></span></div>
+<div class="track" id="stack"></div><div class="end labels" id="weights"></div><hr>
+<p id="why" class="note"></p></div>
+</div><footer class="end"><span>Historical data only · One-minute bars · Research simulation</span><button id="more">View validation results →</button></footer>
+</section>
+<section id="back" hidden><div class="end top"><h1>Backtest</h1><div class="switch"><button id="gross">₹0 costs</button><button id="net">2026 NSE costs</button></div></div><div id="costResult"></div></section><section id="audit" hidden><div class="end top"><div><h1>Research audit</h1><p id="period"></p></div><a download href="/report">Download JSON</a></div>
+<div class="card"><h2>Validation checks</h2><p style="color:var(--sea)">✓ Expiry-grouped splits　 ✓ One-minute execution lag　 ✓ Prefix-truncation test</p><p>V3.1 retained 25 of 48 inputs. V4 uses CatBoost for quantiles and three-class scores. Range MAE improved across all five replay expiry groups. No trading cutoff qualified.</p></div><div id="results"></div></section></main>
+
+<script>
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
+const num=(x,n=2)=>x==null?'—':x.toLocaleString('en-IN',{minimumFractionDigits:n,maximumFractionDigits:n});
+const rs=x=>x==null?'—':'₹'+num(x),pct=x=>x==null?'—':num(100*x)+'%',date=x=>new Date(x+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+let report,rows,current,source;
+function page(audit){
+ $('back').hidden=true;$('backBtn').classList.remove('active');
+ $('explore').hidden=audit||!rows;$('audit').hidden=!audit;
+ $('auditBtn').classList.toggle('active',audit);$('exploreBtn').classList.toggle('active',!audit);
+ window.scrollTo(0,0);if(!audit&&rows)draw();
+}
+$('auditBtn').onclick=$('more').onclick=()=>page(true);
+$('exploreBtn').onclick=()=>page(false);
+function metrics(id,items){
+ $(id).innerHTML=items.map(([label,v])=>'<div><dt>'+label+'</dt><dd>'+v+'</dd></div>').join('');
+}
+function show(row){
+ current=row;
+ $('strike').value=row.strike;
+ for(let side of ['CE','PE']){
+  let match=rows.find(r=>r.option_type===side&&r.strike===row.strike);
+  $(side).classList.toggle('active',side===row.option_type);$(side).disabled=!match;
+  $(side).onclick=()=>show(match);
+ }
+ set('details','Expiry '+date(row.expiry)+'  ·  '+rows.length+' contracts  ·  '+source);
+ set('stamp',date(row.timestamp.slice(0,10))+'  ·  '+row.timestamp.slice(-5)+' IST');
+ set('price',rs(row.market_px));
+ let first=row.history[0][1],diff=row.market_px-first;
+ set('change',(diff>=0?'+':'')+num(diff)+' ('+pct(diff/first)+')');
+ $('change').style.color=diff>=0?'var(--sea)':'var(--red)';
+ const dist=row.spot_close-row.strike;
+ set('money',Math.abs(dist)<=25?'ATM':(row.option_type==='CE'?dist:-dist)>0?'ITM':'OTM');
+ summary(row);set('reveal','Reveal actual');
+ metrics('snapshot',[['NIFTY spot',num(row.spot_close)],['Current IV',pct(row.iv)],['ATM straddle',rs(row.atm_straddle)],['Put / call OI',num(row.pcr_oi)]]);
+ metrics('greeks',[['Delta',num(row.delta,4)],['Gamma',num(row.gamma,5)],['Theta / day',num(row.theta)],['Vega / IV point',num(row.vega)]]);
+ const lo=row.range_30m_p10,m=row.range_30m_p50,hi=row.range_30m_p90;
+ set('median',rs(m));$('mid').style.left=(100*(m-lo)/(hi-lo||1))+'%';
+ $('quantiles').innerHTML=[['P10',lo],['P50',m],['P90',hi]].map(([k,v])=>'<span>'+k+' '+rs(v)+'</span>').join('');
+ set('band',rs(row.lower)+' – '+rs(row.upper));set('rv',pct(row.rv_30m));
+ set('iv',pct(row.iv_15m));set('fair',rs(row.fair_px_15m));set('gap',rs(row.mispricing));
+ let probs=[row.bear,row.chop,row.bull],labels=['Bearish','Chop','Bullish'],colors=['#d75d69','#a3afc1','#069480'];
+ set('state',labels[probs.indexOf(Math.max(...probs))]);set('signal',row.regime_signal.replaceAll('_',' '));
+ $('stack').innerHTML=probs.map((v,i)=>'<div style="background:'+colors[i]+';width:'+100*v+'%"></div>').join('');
+ $('weights').innerHTML=probs.map((v,i)=>'<span>'+labels[i]+' '+num(100*v,0)+'%</span>').join('');
+ set('why',report.folds.at(-1).threshold===null?'Trading disabled. No cutoff passed the calibration checks after costs.':row.slot?'One eligible ATM call per scheduled time.':'Simulation only evaluates scheduled at-the-money calls.');
+ draw();
+}
+</script><script src='/demo.js'></script><script>
+$('plot').onpointermove=e=>draw(e.offsetX);$('plot').onpointerleave=()=>draw();window.addEventListener('resize',()=>draw());
+function table(title,headers,records,note){
+ return '<div class="card"><h2>'+title+'</h2><div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+records.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p>'+note+'</p></div>';
+}
+function audit(){
+ let t=report.test,c=t.classification;
+ set('period',date(report.test_start)+' – '+date(report.test_end)+' · '+t.sessions+' sessions · '+report.test_expiries+' expiry groups · Two expanding replays');
+ $('results').innerHTML=table('Forecast error',['Target','Model MAE','Persistence MAE','Model R²','Rows'],[
+ ['30 min premium range',rs(t.range_mae),rs(t.range_baseline),num(t.range_r2,3),num(t.range_rows,0)],
+ ['30 min realized volatility',num(t.rv_mae)+' pp',num(t.rv_baseline)+' pp',num(t.rv_r2,3),num(t.range_rows,0)],
+ ['15 min implied volatility',num(t.iv_mae,3)+' pp',num(t.iv_baseline,3)+' pp',num(t.iv_r2,3),num(t.iv_rows,0)],
+ ['15 min flat-spot valuation',rs(t.price_mae),rs(t.price_baseline),'—',num(t.iv_rows,0)]],
+ 'Lower mean absolute error is better. The calibrated 80% range interval covered '+num(t.coverage)+'% of outcomes with mean width '+rs(t.width)+'. R² is not accuracy.')+
+ table('Simulated ATM call trades',['Policy','Trades','Trades / day','Win rate','Cost / unit','Net / unit','Profit factor'],
+ [['Calibrated',t.pnl],['Without cutoff',t.ungated],['Always short',t.always_short]].map(([name,p])=>[name,p.trades,num(p.trades/t.sessions),p.trades?num(p.win_rate)+'%':'—',rs(p.cost_per_unit),rs(p.net_per_unit),num(p.profit_factor)]),
+ 'Thresholds require positive net results and at least 50 calibration trades. '+(t.candidates-t.labeled_slots)+' of '+t.candidates+' candidate windows lacked complete prices. Dashes indicate undefined metrics.')+
+ table('Regime classification',['Class','Precision','Recall','F1','Examples'],['bear','chop','bull','macro avg'].map(k=>[k,pct(c[k].precision),pct(c[k].recall),pct(c[k]['f1-score']),c[k].support]),
+ 'Three-class accuracy '+num(t.accuracy)+'% vs '+num(t.majority_accuracy)+'% for the training majority. Includes all labeled scheduled calls before filtering.')+
+ table('Expiry replay',['Expiry','Sessions','Range MAE','Prior range','IV MAE','Prior IV','Trades'],Object.entries(report.by_expiry).map(([k,v])=>[date(k),v.sessions,rs(v.range_mae),rs(v.range_baseline),num(v.iv_mae,3)+' pp',num(v.iv_baseline,3)+' pp',v.pnl.trades]),'Each model used only earlier expiries. These dates were also studied in previous versions. Minutes and strikes are correlated.')+
+ table('Research history',['Version','Forecast','Result','Comparison'],[
+ ['V1','1 min call premium','₹2.3779 MAE','Last price ₹2.3794'],
+ ['V2.7','5 min direction','53.26% accuracy','−₹1.251 per unit'],
+ ['V3.0','5 min direction','52.52% accuracy','−₹1.218 per unit'],
+ ['V3.1','5 min direction','52.78% accuracy','−₹1.310 per unit'],
+ ['V3.2','30 / 60 min direction','55.87% / 54.30%','ATR exits lost ₹0.57 / ₹0.80 per unit'],
+ ['V4.0','Range, IV and regime',rs(t.range_mae)+' range MAE',t.pnl.trades+' simulated trades']],
+ 'Targets, dates and execution assumptions vary across versions. These scores cannot be ranked directly.');
+}
+async function load(file){
+ $('message').hidden=false;$('message').className='';set('message','Scoring contracts…');$('upload').disabled=true;
+ try{
+  if(!report){report=await (await fetch('/report')).json();audit()}
+  let data=new FormData();if(file)data.append('file',file);
+  let response=await fetch(file?'/predict':'/demo',file?{method:'POST',body:data}:{});
+  let body=await response.json();if(!response.ok)throw Error(body.detail);
+  rows=body;source=file?file.name:'TradeMarkk sample';$('reset').hidden=!file;
+  set('source',file?'Uploaded slice':'Historical replay');
+  let strikes=[...new Set(rows.map(r=>r.strike))].sort((a,b)=>a-b);
+  $('strike').replaceChildren(...strikes.map(k=>new Option(num(k,0)+' strike',k)));
+  $('strike').onchange=()=>{let subset=rows.filter(r=>r.strike===Number($('strike').value));show(subset.find(r=>r.option_type===current.option_type)||subset[0])};
+  $('message').hidden=true;page(false);show(rows[0]);
+ }catch(e){$('message').className='error';set('message',e.message)}
+ finally{$('upload').disabled=false;$('file').value=''}
+}
+$('upload').onclick=()=>$('file').click();$('file').onchange=e=>load(e.target.files[0]);$('reset').onclick=()=>load();load();
+</script></body></html>

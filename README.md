@@ -1,4 +1,6 @@
-# QuantLab · NIFTY call option forecasting
+# QuantLab · NIFTY option forecasting
+
+**[V4.0 · Local dashboard and training guide](version-04/README.md)** adds call and put forecasts for premium range, realized volatility, implied volatility and market regime. On 18 replay sessions, range MAE fell from ₹15.98 with the prior range to ₹11.44. The calibrated trading policy took no trades. [Inspect the evaluation](version-04/models/v4_report.json).
 
 [Open V3.2](version-03/QuantLab-V3.2.ipynb) · [Longer horizons](version-03/V3.2.md) · [Open V3.1](version-03/QuantLab-V3.1.ipynb) · [Feature comparison](version-03/V3.1.md) · [Open V3.0](version-03/QuantLab-V3.0.ipynb) · [Compare with V2.7](version-03/README.md#five-minute-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
 
@@ -18,9 +20,9 @@ QuantLab uses one-minute market data to forecast **the price of a NIFTY call opt
 | Forecast a premium five minutes ahead | [V2.1 · Price and probability](version-02/previous/QuantLab-V2.1.ipynb) | [Price errors](version-02/previous/README.md#v21-results) |
 | Run a first experiment offline | [V1 · One, five and fifteen minutes](version-01/QuantLab.ipynb) | [Worked forecast](version-01/README.md#a-five-minute-forecast-in-context) |
 
-**Start with V3.2** to run the longer forecasts directly. For the earlier feature selection study, open V3.0 and choose **Restart Kernel and Run All Cells**. Then run V3.1 for feature selection. In V3.0, section 7 compares the strategies and section 9 reports three-class metrics. The notebook reuses the V2 cache and requires about 918 MB of verified public data.
+**Start with V3.2** for the longer directional forecasts in Jupyter. For the earlier feature selection study, open V3.0 and choose **Restart Kernel and Run All Cells**. Then run V3.1 for feature selection. In V3.0, section 7 compares the strategies and section 9 reports three-class metrics. The notebook reuses the V2 cache and requires about 918 MB of verified public data.
 
-## Latest findings
+## Earlier notebook findings
 
 **V3.2 improved endpoint accuracy on the later replay but lost more per trade with ATR exits.** The 30-minute model called a rise only 10.4% of the time. The 60-minute model called one 16.4% of the time. Always predicting a decline was more accurate than either model. In 5,000 expiry-group resamples, the 95% ranges for the accuracy change against V3.1 crossed zero at both horizons. Keep V3.2 experimental.
 

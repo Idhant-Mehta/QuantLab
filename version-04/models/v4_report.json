@@ -1,0 +1,1144 @@
+{
+  "rows": 105193,
+  "sessions": 126,
+  "features": [
+    "close",
+    "is_call",
+    "log_moneyness",
+    "abs_moneyness",
+    "dte_days",
+    "is_expiry_day",
+    "min_from_open",
+    "iv",
+    "delta",
+    "gamma",
+    "theta",
+    "vega",
+    "atm_iv",
+    "atm_straddle",
+    "implied_move_pct",
+    "pcr_oi",
+    "skew",
+    "spot_ret_1m",
+    "spot_ret_5m",
+    "spot_ret_15m",
+    "spot_ret_30m",
+    "spot_rvol_15m",
+    "spot_rvol_30m",
+    "spot_range_15m",
+    "spot_mean_dist",
+    "opt_ret_5m",
+    "opt_ret_15m",
+    "iv_chg_5m",
+    "iv_chg_15m",
+    "oi_chg_15m",
+    "rel_vol_20m",
+    "past_range",
+    "past_rv"
+  ],
+  "test_start": "2026-04-29",
+  "test_end": "2026-05-27",
+  "test_expiries": 5,
+  "folds": [
+    {
+      "train_through": "2026-03-30",
+      "calibration_through": "2026-04-28",
+      "test_through": "2026-05-19",
+      "threshold": null,
+      "grid": [
+        {
+          "threshold": 0.35,
+          "trades": 95,
+          "win_rate": 50.526315789473685,
+          "gross_per_unit": -0.28684210526315707,
+          "cost_per_unit": 1.4151465798243728,
+          "net_per_unit": -1.7019886850875297,
+          "total_inr": -10509.780130415498,
+          "profit_factor": 0.7849576239848775,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.4,
+          "trades": 58,
+          "win_rate": 48.275862068965516,
+          "gross_per_unit": -0.64051724137931,
+          "cost_per_unit": 1.3777722928693636,
+          "net_per_unit": -2.018289534248674,
+          "total_inr": -7608.951544117497,
+          "profit_factor": 0.7779540669383124,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.45,
+          "trades": 32,
+          "win_rate": 50.0,
+          "gross_per_unit": -1.0937500000000013,
+          "cost_per_unit": 1.4073486374413462,
+          "net_per_unit": -2.5010986374413475,
+          "total_inr": -5202.285165878,
+          "profit_factor": 0.7761421413219357,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.5,
+          "trades": 14,
+          "win_rate": 57.142857142857146,
+          "gross_per_unit": 4.364285714285712,
+          "cost_per_unit": 1.3704532948824173,
+          "net_per_unit": 2.9938324194032933,
+          "total_inr": 2724.3875016569973,
+          "profit_factor": 1.4054574300472829,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.55,
+          "trades": 6,
+          "win_rate": 33.333333333333336,
+          "gross_per_unit": -9.108333333333333,
+          "cost_per_unit": 1.2956357073038463,
+          "net_per_unit": -10.40396904063718,
+          "total_inr": -4057.547925848501,
+          "profit_factor": 0.27564887092697105,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.6,
+          "trades": 1,
+          "win_rate": 0.0,
+          "gross_per_unit": -63.5,
+          "cost_per_unit": 1.3265764213538462,
+          "net_per_unit": -64.82657642135385,
+          "total_inr": -4213.727467388,
+          "profit_factor": 0.0,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.65,
+          "trades": 1,
+          "win_rate": 0.0,
+          "gross_per_unit": -63.5,
+          "cost_per_unit": 1.3265764213538462,
+          "net_per_unit": -64.82657642135385,
+          "total_inr": -4213.727467388,
+          "profit_factor": 0.0,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.7,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.75,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.8,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.85,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        }
+      ],
+      "metrics": {
+        "sessions": 14,
+        "eligible_rows": 11589,
+        "range_rows": 11583,
+        "iv_rows": 11488,
+        "range_r2": 0.30786268807961836,
+        "range_mae": 12.007207755808336,
+        "range_baseline": 16.887490287490287,
+        "coverage": 79.97927997927998,
+        "width": 37.47566190990767,
+        "raw_coverage": 75.58490891824225,
+        "rv_r2": 0.8384259711043863,
+        "rv_mae": 3.9020321210090816,
+        "rv_baseline": 4.851237048906016,
+        "iv_r2": 0.90535086888647,
+        "iv_mae": 0.6816510524714612,
+        "iv_baseline": 0.7148770813915964,
+        "price_mae": 13.757906779270318,
+        "price_baseline": 13.820286385793873,
+        "candidates": 96,
+        "labeled_slots": 96,
+        "accuracy": 33.33333333333333,
+        "majority_accuracy": 31.25,
+        "classification": {
+          "bear": {
+            "precision": 0.43137254901960786,
+            "recall": 0.5641025641025641,
+            "f1-score": 0.4888888888888889,
+            "support": 39.0
+          },
+          "chop": {
+            "precision": 0.23809523809523808,
+            "recall": 0.16666666666666666,
+            "f1-score": 0.19607843137254902,
+            "support": 30.0
+          },
+          "bull": {
+            "precision": 0.20833333333333334,
+            "recall": 0.18518518518518517,
+            "f1-score": 0.19607843137254902,
+            "support": 27.0
+          },
+          "accuracy": 0.3333333333333333,
+          "macro avg": {
+            "precision": 0.29260037348272644,
+            "recall": 0.305318138651472,
+            "f1-score": 0.29368191721132897,
+            "support": 96.0
+          },
+          "weighted avg": {
+            "precision": 0.3082436099439776,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.3150326797385621,
+            "support": 96.0
+          }
+        },
+        "confusion": [
+          [
+            22,
+            8,
+            9
+          ],
+          [
+            15,
+            5,
+            10
+          ],
+          [
+            14,
+            8,
+            5
+          ]
+        ],
+        "trades_per_day": 0.0,
+        "pnl": {
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        "ungated": {
+          "trades": 75,
+          "win_rate": 50.666666666666664,
+          "gross_per_unit": -0.3726666666666667,
+          "cost_per_unit": 1.3703409770058463,
+          "net_per_unit": -1.7430076436725137,
+          "total_inr": -8497.162262903503,
+          "profit_factor": 0.8218053987239954,
+          "unpriced_signals": 0
+        },
+        "always_short": {
+          "trades": 96,
+          "win_rate": 55.208333333333336,
+          "gross_per_unit": 0.5713541666666667,
+          "cost_per_unit": 1.387161204792388,
+          "net_per_unit": -0.8158070381257212,
+          "total_inr": -5090.635917904506,
+          "profit_factor": 0.9187904557297808,
+          "unpriced_signals": 0
+        }
+      }
+    },
+    {
+      "train_through": "2026-04-21",
+      "calibration_through": "2026-05-19",
+      "test_through": "2026-06-02",
+      "threshold": null,
+      "grid": [
+        {
+          "threshold": 0.35,
+          "trades": 98,
+          "win_rate": 47.95918367346939,
+          "gross_per_unit": -0.1403061224489793,
+          "cost_per_unit": 1.3593699646099682,
+          "net_per_unit": -1.4996760870589476,
+          "total_inr": -9552.936674565497,
+          "profit_factor": 0.844817404180805,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.4,
+          "trades": 52,
+          "win_rate": 44.23076923076923,
+          "gross_per_unit": -1.3778846153846147,
+          "cost_per_unit": 1.346383456398077,
+          "net_per_unit": -2.7242680717826913,
+          "total_inr": -9208.026082625498,
+          "profit_factor": 0.7282137131792124,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.45,
+          "trades": 27,
+          "win_rate": 44.44444444444444,
+          "gross_per_unit": -1.6259259259259264,
+          "cost_per_unit": 1.3297163100131055,
+          "net_per_unit": -2.9556422359390315,
+          "total_inr": -5187.152124073001,
+          "profit_factor": 0.6916871293012093,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.5,
+          "trades": 13,
+          "win_rate": 38.46153846153846,
+          "gross_per_unit": -4.223076923076924,
+          "cost_per_unit": 1.341320676169231,
+          "net_per_unit": -5.564397599246154,
+          "total_inr": -4701.9159713630015,
+          "profit_factor": 0.4900722920518987,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.55,
+          "trades": 4,
+          "win_rate": 25.0,
+          "gross_per_unit": -4.250000000000003,
+          "cost_per_unit": 1.223249898753846,
+          "net_per_unit": -5.473249898753849,
+          "total_inr": -1423.044973676001,
+          "profit_factor": 0.37949532609702086,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.6,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.65,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.7,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.75,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.8,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        {
+          "threshold": 0.85,
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        }
+      ],
+      "metrics": {
+        "sessions": 4,
+        "eligible_rows": 3498,
+        "range_rows": 3399,
+        "iv_rows": 3446,
+        "range_r2": 0.40108199444907744,
+        "range_mae": 9.503317098337867,
+        "range_baseline": 12.90744336569579,
+        "coverage": 78.67019711679906,
+        "width": 29.4898151711701,
+        "raw_coverage": 75.96351868196528,
+        "rv_r2": 0.14200457255851417,
+        "rv_mae": 2.0135403067259188,
+        "rv_baseline": 2.4840203165729355,
+        "iv_r2": 0.9718694809398646,
+        "iv_mae": 0.2811647524915908,
+        "iv_baseline": 0.2885630965471294,
+        "price_mae": 10.809013801780056,
+        "price_baseline": 10.809286128845036,
+        "candidates": 26,
+        "labeled_slots": 25,
+        "accuracy": 44.0,
+        "majority_accuracy": 24.0,
+        "classification": {
+          "bear": {
+            "precision": 0.6153846153846154,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.64,
+            "support": 12.0
+          },
+          "chop": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 6.0
+          },
+          "bull": {
+            "precision": 0.2727272727272727,
+            "recall": 0.42857142857142855,
+            "f1-score": 0.3333333333333333,
+            "support": 7.0
+          },
+          "accuracy": 0.44,
+          "macro avg": {
+            "precision": 0.29603729603729606,
+            "recall": 0.36507936507936506,
+            "f1-score": 0.3244444444444445,
+            "support": 25.0
+          },
+          "weighted avg": {
+            "precision": 0.3717482517482517,
+            "recall": 0.44,
+            "f1-score": 0.4005333333333333,
+            "support": 25.0
+          }
+        },
+        "confusion": [
+          [
+            8,
+            0,
+            4
+          ],
+          [
+            2,
+            0,
+            4
+          ],
+          [
+            3,
+            1,
+            3
+          ]
+        ],
+        "trades_per_day": 0.0,
+        "pnl": {
+          "trades": 0,
+          "win_rate": null,
+          "gross_per_unit": null,
+          "cost_per_unit": null,
+          "net_per_unit": null,
+          "total_inr": 0.0,
+          "profit_factor": null,
+          "unpriced_signals": 0
+        },
+        "ungated": {
+          "trades": 24,
+          "win_rate": 54.166666666666664,
+          "gross_per_unit": 0.7791666666666662,
+          "cost_per_unit": 1.4239407705121794,
+          "net_per_unit": -0.6447741038455135,
+          "total_inr": -1005.8476019990014,
+          "profit_factor": 0.9119904898610653,
+          "unpriced_signals": 1
+        },
+        "always_short": {
+          "trades": 25,
+          "win_rate": 56.0,
+          "gross_per_unit": 1.561999999999997,
+          "cost_per_unit": 1.4244673526458465,
+          "net_per_unit": 0.1375326473541507,
+          "total_inr": 223.49055195049544,
+          "profit_factor": 1.019755814377021,
+          "unpriced_signals": 1
+        }
+      }
+    }
+  ],
+  "test": {
+    "sessions": 18,
+    "eligible_rows": 15087,
+    "range_rows": 14982,
+    "iv_rows": 14934,
+    "range_r2": 0.3310523889096828,
+    "range_mae": 11.439144456866797,
+    "range_baseline": 15.98452810038713,
+    "coverage": 79.68228540915766,
+    "width": 35.66389491852007,
+    "raw_coverage": 75.67080496595915,
+    "rv_r2": 0.8413437421363752,
+    "rv_mae": 3.4735857402355887,
+    "rv_baseline": 4.314181270425163,
+    "iv_r2": 0.9215617314398747,
+    "iv_mae": 0.5892393885012834,
+    "iv_baseline": 0.616505714592746,
+    "price_mae": 13.077453772679219,
+    "price_baseline": 13.12550220972278,
+    "candidates": 122,
+    "labeled_slots": 121,
+    "accuracy": 35.53719008264463,
+    "majority_accuracy": 29.75206611570248,
+    "classification": {
+      "bear": {
+        "precision": 0.46875,
+        "recall": 0.5882352941176471,
+        "f1-score": 0.5217391304347826,
+        "support": 51.0
+      },
+      "chop": {
+        "precision": 0.22727272727272727,
+        "recall": 0.1388888888888889,
+        "f1-score": 0.1724137931034483,
+        "support": 36.0
+      },
+      "bull": {
+        "precision": 0.22857142857142856,
+        "recall": 0.23529411764705882,
+        "f1-score": 0.2318840579710145,
+        "support": 34.0
+      },
+      "accuracy": 0.35537190082644626,
+      "macro avg": {
+        "precision": 0.30819805194805194,
+        "recall": 0.320806100217865,
+        "f1-score": 0.3086789938364151,
+        "support": 121.0
+      },
+      "weighted avg": {
+        "precision": 0.32941732853922934,
+        "recall": 0.35537190082644626,
+        "f1-score": 0.3363607452472111,
+        "support": 121.0
+      }
+    },
+    "confusion": [
+      [
+        30,
+        8,
+        13
+      ],
+      [
+        17,
+        5,
+        14
+      ],
+      [
+        17,
+        9,
+        8
+      ]
+    ],
+    "trades_per_day": 0.0,
+    "pnl": {
+      "trades": 0,
+      "win_rate": null,
+      "gross_per_unit": null,
+      "cost_per_unit": null,
+      "net_per_unit": null,
+      "total_inr": 0.0,
+      "profit_factor": null,
+      "unpriced_signals": 0
+    },
+    "ungated": {
+      "trades": 99,
+      "win_rate": 51.515151515151516,
+      "gross_per_unit": -0.0934343434343438,
+      "cost_per_unit": 1.3833348663407146,
+      "net_per_unit": -1.4767692097750587,
+      "total_inr": -9503.009864902502,
+      "profit_factor": 0.8392415257839896,
+      "unpriced_signals": 1
+    },
+    "always_short": {
+      "trades": 121,
+      "win_rate": 55.37190082644628,
+      "gross_per_unit": 0.7760330578512388,
+      "cost_per_unit": 1.3948690865802926,
+      "net_per_unit": -0.6188360287290537,
+      "total_inr": -4867.145365954009,
+      "profit_factor": 0.9342258449102848,
+      "unpriced_signals": 1
+    }
+  },
+  "by_expiry": {
+    "2026-05-05": {
+      "sessions": 4,
+      "eligible_rows": 3386,
+      "range_rows": 3380,
+      "iv_rows": 3358,
+      "range_r2": 0.4277711955850638,
+      "range_mae": 11.82125907576576,
+      "range_baseline": 16.77180473372781,
+      "coverage": 78.66863905325444,
+      "width": 37.823048742220905,
+      "raw_coverage": 73.04733727810651,
+      "rv_r2": 0.8785389040968541,
+      "rv_mae": 4.290419944459475,
+      "rv_baseline": 5.806383969225154,
+      "iv_r2": 0.8814143966120006,
+      "iv_mae": 0.7992904724931273,
+      "iv_baseline": 0.8342149926367969,
+      "price_mae": 13.877821524325466,
+      "price_baseline": 13.905122096486002,
+      "candidates": 27,
+      "labeled_slots": 27,
+      "accuracy": 33.33333333333333,
+      "majority_accuracy": 22.22222222222222,
+      "classification": {
+        "bear": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1-score": 0.46153846153846156,
+          "support": 10.0
+        },
+        "chop": {
+          "precision": 0.14285714285714285,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.15384615384615385,
+          "support": 6.0
+        },
+        "bull": {
+          "precision": 0.5,
+          "recall": 0.18181818181818182,
+          "f1-score": 0.26666666666666666,
+          "support": 11.0
+        },
+        "accuracy": 0.3333333333333333,
+        "macro avg": {
+          "precision": 0.33928571428571425,
+          "recall": 0.31616161616161614,
+          "f1-score": 0.294017094017094,
+          "support": 27.0
+        },
+        "weighted avg": {
+          "precision": 0.37433862433862436,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.3137701804368471,
+          "support": 27.0
+        }
+      },
+      "confusion": [
+        [
+          6,
+          3,
+          1
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          6,
+          3,
+          2
+        ]
+      ],
+      "trades_per_day": 0.0,
+      "pnl": {
+        "trades": 0,
+        "win_rate": null,
+        "gross_per_unit": null,
+        "cost_per_unit": null,
+        "net_per_unit": null,
+        "total_inr": 0.0,
+        "profit_factor": null,
+        "unpriced_signals": 0
+      },
+      "ungated": {
+        "trades": 20,
+        "win_rate": 55.0,
+        "gross_per_unit": 4.0075,
+        "cost_per_unit": 1.3301373593688461,
+        "net_per_unit": 2.6773626406311535,
+        "total_inr": 3480.571432820502,
+        "profit_factor": 1.2779085776505805,
+        "unpriced_signals": 0
+      },
+      "always_short": {
+        "trades": 27,
+        "win_rate": 51.851851851851855,
+        "gross_per_unit": 1.664814814814815,
+        "cost_per_unit": 1.3449486678982905,
+        "net_per_unit": 0.3198661469165246,
+        "total_inr": 561.3650878385012,
+        "profit_factor": 1.0274717019461235,
+        "unpriced_signals": 0
+      }
+    },
+    "2026-05-12": {
+      "sessions": 5,
+      "eligible_rows": 3944,
+      "range_rows": 3944,
+      "iv_rows": 3904,
+      "range_r2": 0.17011697404280857,
+      "range_mae": 11.249702563037792,
+      "range_baseline": 15.718990872210952,
+      "coverage": 79.71602434077079,
+      "width": 34.397758529973615,
+      "raw_coverage": 76.06490872210954,
+      "rv_r2": 0.6770236390223631,
+      "rv_mae": 3.287315366223419,
+      "rv_baseline": 3.8562447390115397,
+      "iv_r2": 0.9640896703601923,
+      "iv_mae": 0.48156639003433177,
+      "iv_baseline": 0.49634817356458805,
+      "price_mae": 12.170992180597898,
+      "price_baseline": 12.13907530737705,
+      "candidates": 35,
+      "labeled_slots": 35,
+      "accuracy": 42.857142857142854,
+      "majority_accuracy": 37.142857142857146,
+      "classification": {
+        "bear": {
+          "precision": 0.5625,
+          "recall": 0.6,
+          "f1-score": 0.5806451612903226,
+          "support": 15.0
+        },
+        "chop": {
+          "precision": 0.4,
+          "recall": 0.3076923076923077,
+          "f1-score": 0.34782608695652173,
+          "support": 13.0
+        },
+        "bull": {
+          "precision": 0.2222222222222222,
+          "recall": 0.2857142857142857,
+          "f1-score": 0.25,
+          "support": 7.0
+        },
+        "accuracy": 0.42857142857142855,
+        "macro avg": {
+          "precision": 0.39490740740740743,
+          "recall": 0.3978021978021978,
+          "f1-score": 0.3928237494156148,
+          "support": 35.0
+        },
+        "weighted avg": {
+          "precision": 0.4340873015873016,
+          "recall": 0.42857142857142855,
+          "f1-score": 0.42804047285113206,
+          "support": 35.0
+        }
+      },
+      "confusion": [
+        [
+          9,
+          4,
+          2
+        ],
+        [
+          4,
+          4,
+          5
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "trades_per_day": 0.0,
+      "pnl": {
+        "trades": 0,
+        "win_rate": null,
+        "gross_per_unit": null,
+        "cost_per_unit": null,
+        "net_per_unit": null,
+        "total_inr": 0.0,
+        "profit_factor": null,
+        "unpriced_signals": 0
+      },
+      "ungated": {
+        "trades": 25,
+        "win_rate": 56.0,
+        "gross_per_unit": 2.371999999999998,
+        "cost_per_unit": 1.3889946877618462,
+        "net_per_unit": 0.9830053122381517,
+        "total_inr": 1597.383632386997,
+        "profit_factor": 1.1507856252295863,
+        "unpriced_signals": 0
+      },
+      "always_short": {
+        "trades": 35,
+        "win_rate": 57.142857142857146,
+        "gross_per_unit": 2.852857142857142,
+        "cost_per_unit": 1.409938428950989,
+        "net_per_unit": 1.4429187139061526,
+        "total_inr": 3282.6400741364964,
+        "profit_factor": 1.2159540391431716,
+        "unpriced_signals": 0
+      }
+    },
+    "2026-05-19": {
+      "sessions": 5,
+      "eligible_rows": 4259,
+      "range_rows": 4259,
+      "iv_rows": 4226,
+      "range_r2": 0.3027708470792658,
+      "range_mae": 12.856258476360331,
+      "range_baseline": 18.061375909837988,
+      "coverage": 81.2632073256633,
+      "width": 40.050229516679494,
+      "raw_coverage": 77.15426156374735,
+      "rv_r2": 0.8171270433586895,
+      "rv_mae": 4.163053965952104,
+      "rv_baseline": 5.014621195312481,
+      "iv_r2": 0.8731760398181908,
+      "iv_mae": 0.7730134163431592,
+      "iv_baseline": 0.8219287023559261,
+      "price_mae": 15.12862161110229,
+      "price_baseline": 15.305986748698533,
+      "candidates": 34,
+      "labeled_slots": 34,
+      "accuracy": 23.52941176470588,
+      "majority_accuracy": 32.35294117647059,
+      "classification": {
+        "bear": {
+          "precision": 0.3684210526315789,
+          "recall": 0.5,
+          "f1-score": 0.42424242424242425,
+          "support": 14.0
+        },
+        "chop": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 11.0
+        },
+        "bull": {
+          "precision": 0.09090909090909091,
+          "recall": 0.1111111111111111,
+          "f1-score": 0.1,
+          "support": 9.0
+        },
+        "accuracy": 0.23529411764705882,
+        "macro avg": {
+          "precision": 0.15311004784688995,
+          "recall": 0.20370370370370372,
+          "f1-score": 0.17474747474747476,
+          "support": 34.0
+        },
+        "weighted avg": {
+          "precision": 0.17576695750070365,
+          "recall": 0.23529411764705882,
+          "f1-score": 0.20115864527629235,
+          "support": 34.0
+        }
+      },
+      "confusion": [
+        [
+          7,
+          1,
+          6
+        ],
+        [
+          7,
+          0,
+          4
+        ],
+        [
+          5,
+          3,
+          1
+        ]
+      ],
+      "trades_per_day": 0.0,
+      "pnl": {
+        "trades": 0,
+        "win_rate": null,
+        "gross_per_unit": null,
+        "cost_per_unit": null,
+        "net_per_unit": null,
+        "total_inr": 0.0,
+        "profit_factor": null,
+        "unpriced_signals": 0
+      },
+      "ungated": {
+        "trades": 30,
+        "win_rate": 43.333333333333336,
+        "gross_per_unit": -5.580000000000001,
+        "cost_per_unit": 1.381598629800513,
+        "net_per_unit": -6.9615986298005135,
+        "total_inr": -13575.117328111,
+        "profit_factor": 0.4474209979291877,
+        "unpriced_signals": 0
+      },
+      "always_short": {
+        "trades": 34,
+        "win_rate": 55.88235294117647,
+        "gross_per_unit": -2.6455882352941167,
+        "cost_per_unit": 1.397235782750905,
+        "net_per_unit": -4.042824018045022,
+        "total_inr": -8934.641079879499,
+        "profit_factor": 0.6697020534789693,
+        "unpriced_signals": 0
+      }
+    },
+    "2026-05-26": {
+      "sessions": 3,
+      "eligible_rows": 2616,
+      "range_rows": 2517,
+      "iv_rows": 2564,
+      "range_r2": 0.36729870852128177,
+      "range_mae": 10.56584729918324,
+      "range_baseline": 14.363865713150576,
+      "coverage": 75.5264203416766,
+      "width": 30.493942000233016,
+      "raw_coverage": 72.94398092967819,
+      "rv_r2": 0.0987619228255252,
+      "rv_mae": 2.133170103373145,
+      "rv_baseline": 2.586552743052517,
+      "iv_r2": 0.9557266471207211,
+      "iv_mae": 0.30157853884968794,
+      "iv_baseline": 0.3114128170228769,
+      "price_mae": 11.358125057038748,
+      "price_baseline": 11.37306942277691,
+      "candidates": 18,
+      "labeled_slots": 17,
+      "accuracy": 47.05882352941176,
+      "majority_accuracy": 17.647058823529413,
+      "classification": {
+        "bear": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6666666666666666,
+          "support": 9.0
+        },
+        "chop": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "bull": {
+          "precision": 0.2857142857142857,
+          "recall": 0.4,
+          "f1-score": 0.3333333333333333,
+          "support": 5.0
+        },
+        "accuracy": 0.47058823529411764,
+        "macro avg": {
+          "precision": 0.31746031746031744,
+          "recall": 0.35555555555555557,
+          "f1-score": 0.3333333333333333,
+          "support": 17.0
+        },
+        "weighted avg": {
+          "precision": 0.4369747899159664,
+          "recall": 0.47058823529411764,
+          "f1-score": 0.4509803921568627,
+          "support": 17.0
+        }
+      },
+      "confusion": [
+        [
+          6,
+          0,
+          3
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "trades_per_day": 0.0,
+      "pnl": {
+        "trades": 0,
+        "win_rate": null,
+        "gross_per_unit": null,
+        "cost_per_unit": null,
+        "net_per_unit": null,
+        "total_inr": 0.0,
+        "profit_factor": null,
+        "unpriced_signals": 0
+      },
+      "ungated": {
+        "trades": 16,
+        "win_rate": 56.25,
+        "gross_per_unit": 3.3375000000000004,
+        "cost_per_unit": 1.4246826349413462,
+        "net_per_unit": 1.912817365058654,
+        "total_inr": 1989.3300596610002,
+        "profit_factor": 1.2877018188693505,
+        "unpriced_signals": 1
+      },
+      "always_short": {
+        "trades": 17,
+        "win_rate": 58.8235294117647,
+        "gross_per_unit": 2.7794117647058822,
+        "cost_per_unit": 1.4242676460538461,
+        "net_per_unit": 1.3551441186520359,
+        "total_inr": 1497.4342511104999,
+        "profit_factor": 1.1954997876531936,
+        "unpriced_signals": 1
+      }
+    },
+    "2026-06-02": {
+      "sessions": 1,
+      "eligible_rows": 882,
+      "range_rows": 882,
+      "iv_rows": 882,
+      "range_r2": 0.47068529984508434,
+      "range_mae": 6.471130572796138,
+      "range_baseline": 8.751190476190475,
+      "coverage": 87.64172335600907,
+      "width": 26.624296771225264,
+      "raw_coverage": 84.58049886621315,
+      "rv_r2": 0.21499911505998492,
+      "rv_mae": 1.6721477918040728,
+      "rv_baseline": 2.191419276381205,
+      "iv_r2": 0.32689856217596236,
+      "iv_mae": 0.22182127378165722,
+      "iv_baseline": 0.22213828554960507,
+      "price_mae": 9.212731195789932,
+      "price_baseline": 9.170351473922903,
+      "candidates": 8,
+      "labeled_slots": 8,
+      "accuracy": 37.5,
+      "majority_accuracy": 37.5,
+      "classification": {
+        "bear": {
+          "precision": 0.5,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.5714285714285714,
+          "support": 3.0
+        },
+        "chop": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 3.0
+        },
+        "bull": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 2.0
+        },
+        "accuracy": 0.375,
+        "macro avg": {
+          "precision": 0.25,
+          "recall": 0.38888888888888884,
+          "f1-score": 0.30158730158730157,
+          "support": 8.0
+        },
+        "weighted avg": {
+          "precision": 0.25,
+          "recall": 0.375,
+          "f1-score": 0.2976190476190476,
+          "support": 8.0
+        }
+      },
+      "confusion": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "trades_per_day": 0.0,
+      "pnl": {
+        "trades": 0,
+        "win_rate": null,
+        "gross_per_unit": null,
+        "cost_per_unit": null,
+        "net_per_unit": null,
+        "total_inr": 0.0,
+        "profit_factor": null,
+        "unpriced_signals": 0
+      },
+      "ungated": {
+        "trades": 8,
+        "win_rate": 50.0,
+        "gross_per_unit": -4.337500000000002,
+        "cost_per_unit": 1.4224570416538462,
+        "net_per_unit": -5.759957041653848,
+        "total_inr": -2995.177661660001,
+        "profit_factor": 0.3365128245192855,
+        "unpriced_signals": 0
+      },
+      "always_short": {
+        "trades": 8,
+        "win_rate": 50.0,
+        "gross_per_unit": -1.0250000000000092,
+        "cost_per_unit": 1.424891729153846,
+        "net_per_unit": -2.449891729153855,
+        "total_inr": -1273.9436991600048,
+        "profit_factor": 0.6512732144558339,
+        "unpriced_signals": 0
+      }
+    }
+  }
+}

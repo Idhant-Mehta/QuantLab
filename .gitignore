@@ -11,3 +11,5 @@ incoming/
 /version-01/results/
 /version-03/results/
 /version-03/private/
+/version-04/models/*
+!/version-04/models/v4_report.json
