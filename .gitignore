@@ -8,3 +8,4 @@ incoming/
 # Public market cache and reproducible local experiment outputs
 /version-02/data/
 /version-02/results/
+/version-01/results/

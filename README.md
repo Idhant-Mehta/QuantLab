@@ -1,6 +1,6 @@
 # QuantLab · NIFTY call option forecasting
 
-[Latest notebook](version-02/experiments/QuantLab-V2.4.ipynb) · [Model comparison](version-02/README.md#v23-direction-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
+[Latest notebook](version-02/experiments/QuantLab-V2.5.ipynb) · [Model comparison](version-02/README.md#v23-direction-comparison) · [Setup](#setup) · [Data sources](version-02/docs/README.md#dataset-and-reproducibility)
 
 QuantLab uses one-minute market data to forecast **the price of a NIFTY call option** and **whether its premium will rise or fall**. Each Jupyter notebook includes the code, explanations and saved results. You can read them on GitHub without installing Python.
 
@@ -8,7 +8,8 @@ QuantLab uses one-minute market data to forecast **the price of a NIFTY call opt
 
 | I want to… | Notebook | Guide |
 |---|---|---|
-| See the latest accuracy test | [V2.4 · Accuracy and coverage](version-02/experiments/QuantLab-V2.4.ipynb) | [Results and chart](version-02/experiments/README.md) |
+| Test price models against the last price | [V2.5 · Price and direction](version-02/experiments/QuantLab-V2.5.ipynb) | [218-session test](version-02/experiments/README.md#v25-price-study) |
+| Check directional accuracy | [V2.4 · Accuracy and coverage](version-02/experiments/QuantLab-V2.4.ipynb) | [Results and chart](version-02/experiments/README.md#v24-accuracy-test) |
 | Learn pandas and compare classifiers | [V2.3 · Direction models](version-02/QuantLab-V2.3.ipynb) | [Pandas examples](version-02/docs/README.md#learn-the-data-in-v23) |
 | Forecast a premium five minutes ahead | [V2.1 · Price and probability](version-02/previous/QuantLab-V2.1.ipynb) | [Price errors](version-02/previous/README.md#v21-results) |
 | Run a first experiment offline | [V1 · One, five and fifteen minutes](version-01/QuantLab.ipynb) | [Worked forecast](version-01/README.md#a-five-minute-forecast-in-context) |
@@ -17,9 +18,11 @@ QuantLab uses one-minute market data to forecast **the price of a NIFTY call opt
 
 ## Latest findings
 
-On 103 historical test dates, V2.4 got **53.49%** of five-minute price moves right. The V2.3 reference scored **53.25%** on the same moves. The small gain did not hold across both 2026 tests. The [full comparison](version-02/experiments/README.md#v24-accuracy-test) shows why a small set of confident predictions can exceed 90% while overall accuracy stays near 53%.
+[V2.5](version-02/experiments/README.md#before-and-after) now trains separate price and direction models. Five-minute accuracy on moving prices increased from **53.20% to 53.31%** on the same 218 historical dates. The gain remains uncertain across expiries. Five-minute daily MAE was ₹3.6473 against ₹3.6541 for the last price. The [revised V1 notebook](version-01/README.md) lets the unchanged price win selection and calibrates intervals separately.
 
-These historical tests do not include execution costs, spreads or slippage. They do not establish profitability.
+On 103 historical test dates, V2.4 got **53.49%** of five-minute price moves right. The V2.3 reference scored **53.25%** on the same moves. The small gain did not hold across both 2026 tests. The [corrected recall report](version-02/experiments/README.md#corrected-recall-and-later-check) shows why a 94.70% subset caught just 0.159% of all falls and no rises.
+
+V2.5 includes hypothetical cost scenarios. The data lack executable quotes and these tests do not establish profitability.
 
 ## Setup
 
@@ -44,7 +47,7 @@ python3.13 -m venv .venv
 Open a notebook, choose the `.venv` Python kernel and select **Restart Kernel and Run All Cells**. Each notebook runs independently. A CPU is sufficient. V1 and V2.1–V2.3 also support optional NVIDIA GPU training for XGBoost.
 
 > [!NOTE]
-> V1 uses the [included files](version-01/data/) and overwrites its [saved models and reports](version-01/notebook_models/) on a full run. V2.4 downloads up to 513.4 MB on the first run. The [TradeMarkk dataset](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m) is for noncommercial educational use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+> V1 uses the [included files](version-01/data/) and writes new outputs to `version-01/results/`. The original [exports](version-01/notebook_models/) remain unchanged. V2.5 downloads up to 409.4 MB and V2.4 up to 517.4 MB on the first run. The [TradeMarkk dataset](https://huggingface.co/datasets/thetrademarkk/india-index-options-1m) is for noncommercial educational use under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 ## Repository map
 
@@ -52,7 +55,7 @@ Open a notebook, choose the `.venv` Python kernel and select **Restart Kernel an
 |---|---|
 | [version-01/](version-01/) | Original price models, 13 JSON files, saved estimators and test predictions |
 | [version-02/](version-02/) | Reference direction model, comparison table and confusion matrices |
-| [experiments/](version-02/experiments/) | V2.4 accuracy study and the effect of filtering predictions |
+| [experiments/](version-02/experiments/) | V2.5 price, interval and cost study plus V2.4 accuracy and coverage |
 | [previous/](version-02/previous/) | Four earlier studies, from the first pilot to V2.2 |
 | [docs/](version-02/docs/) | Data sources, pandas guide, research references and [next data request](version-02/docs/data-request.md) |
 

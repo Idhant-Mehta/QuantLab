@@ -6,8 +6,9 @@
 
 | Goal | Open | Read the results |
 |---|---|---|
+| Compare price forecasts with persistence | [V2.5 · Latest price study](experiments/QuantLab-V2.5.ipynb) | [Price, coverage and costs](experiments/README.md#v25-price-study) |
 | Compare classifiers and understand errors | [V2.3 · Reference model](QuantLab-V2.3.ipynb) | [Validation and confusion matrices](#v23-direction-comparison) |
-| Check the 90% accuracy target | [V2.4 · Latest experiment](experiments/QuantLab-V2.4.ipynb) | [Accuracy and coverage](experiments/README.md) |
+| Check the 90% accuracy target | [V2.4 · Direction study](experiments/QuantLab-V2.4.ipynb) | [Accuracy and coverage](experiments/README.md#v24-accuracy-test) |
 | Test longer training histories | [V2.2](previous/QuantLab-V2.2.ipynb) | [Training history](previous/README.md#v22-results) |
 | Predict prices in rupees | [V2.1](previous/QuantLab-V2.1.ipynb) | [Forecast errors](previous/README.md#v21-results) |
 
@@ -15,7 +16,7 @@ Install the [shared requirements](../notebook-requirements.txt) once and choose 
 
 ## V2.4 accuracy test
 
-V2.4 scored 53.49% on moving prices over 103 additional historical dates. The advantage over V2.3 varied across periods, so V2.3 remains the reference. The [experiment report](experiments/README.md) explains how the score changes when a model skips uncertain predictions.
+V2.4 scored 53.49% on moving prices over 103 additional historical dates. The advantage over V2.3 varied across periods, so V2.3 remains the reference. The [experiment report](experiments/README.md#v24-accuracy-test) explains how the score changes when a model skips uncertain predictions.
 
 ## V2.3 direction comparison
 
@@ -70,7 +71,8 @@ Paths below start in `version-02/`. You can run the notebooks from their own fol
 
 | Folder | Contents |
 |---|---|
-| `results/v2.4/` | Validation winners (`historical-model.joblib`, `replay-model.joblib`), three prediction CSVs, `thresholds.csv` and `coverage.png` |
+| `results/v2.5/` | Separate price and direction bundles, date and contract scores, interval coverage, direction and hypothetical cost checks |
+| `results/v2.4/` | Validation winners (`historical-model.joblib`, `replay-model.joblib`), four prediction CSVs, locked policies, threshold metrics, paired comparisons and delayed cost scenarios |
 | `results/v2.3/` | Current CatBoost classifier (`direction.joblib`), validation tables, predictions, `confusion.png` and `confusion_matrices.csv` |
 | `results/v2.2/` | Longer-history direction and expiry experiments, including the CSVs used for comparison in V2.3 |
 | `results/v2.1/` | Five-minute premium and direction bundle (`research.joblib`) and scored forecasts |

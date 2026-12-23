@@ -12,7 +12,10 @@ The external data notebooks use [TradeMarkk's India Index & Options 1-minute OHL
 | [V2 external](../previous/QuantLab-V2-External.ipynb) | 28 option files and spot | 100 MB |
 | [V2.1](../previous/QuantLab-V2.1.ipynb) | 58 option files and spot | 207 MB |
 | [V2.2](../previous/QuantLab-V2.2.ipynb) and [V2.3](../QuantLab-V2.3.ipynb) | 91 option files including the two later expiries, plus spot | 340 MB |
-| [V2.4](../experiments/QuantLab-V2.4.ipynb) | 144 option files and spot | 513 MB |
+| [V2.4](../experiments/QuantLab-V2.4.ipynb) | 145 option files and spot | 517 MB |
+| [V2.5](../experiments/QuantLab-V2.5.ipynb) | 111 earlier option files and spot, June 2021 to July 2023 | 409 MB |
+
+V2.5 uses spot, calls, puts, volume and the preceding observed session’s closing open interest ratio when available. The study flags missing open interest. It has no synchronized futures, IV, Greeks or bid/ask quotes. See the [data request](data-request.md).
 
 The original 23,600 candles span 14 dates in November 2025 and October 2026. These files stay separate from the public feed. The notebooks share verified downloads and fetch only missing files. Each notebook records the exact inputs for its experiment.
 
