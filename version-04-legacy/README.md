@@ -2,7 +2,9 @@
 
 > Archived research · [Current V4 notebook](../version-04/QuantLab-V4.ipynb) · [All versions](../README.md#version-index) · [Original V4 notebook](QuantLab-V4.ipynb)
 >
-> This dashboard and the V5 and V6 notebooks use the original three-model implementation. Run each notebook in a fresh kernel. The current V4 notebook can prepare the shared data cache. Train this dashboard separately to create its own bundles.
+> This dashboard uses the original three-model implementation. The current V4 notebook can prepare the shared data cache. Train this dashboard separately to create its own bundles.
+
+The retired regime studies remain in Git history. Open [V5](https://github.com/Idhant-Mehta/QuantLab/blob/aba280be98c1165877efb2d7f937a40b51ff332c/version-05/QuantLab-V5.ipynb) or [V6](https://github.com/Idhant-Mehta/QuantLab/blob/aba280be98c1165877efb2d7f937a40b51ff332c/version-06/QuantLab-V6.ipynb) to review their saved results.
 
 [Open the local dashboard](http://127.0.0.1:8000) · [Evaluation JSON](models/v4_report.json) · [Data guide](../version-02/docs/README.md#dataset-and-reproducibility)
 

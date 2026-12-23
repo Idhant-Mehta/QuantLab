@@ -37,7 +37,7 @@ Earlier experiments used these dates. Nearby strikes and overlapping windows are
 
 ## Version index
 
-**V4 is the main model.** V5 and V6 explored different classification questions. Their higher version numbers indicate when the experiments ran. Comparing direction accuracy with V4's range error would mix different prediction tasks.
+**V4 is the main model.** Earlier studies measured price error or direction accuracy. V4 measures range and volatility error, so the scores are not directly comparable.
 
 | Version | Open a notebook | What it studies |
 | --- | --- | --- |
@@ -47,7 +47,6 @@ Earlier experiments used these dates. Nearby strikes and overlapping windows are
 | V3 | [3.0](version-03/QuantLab-V3.0.ipynb) · [3.1](version-03/QuantLab-V3.1.ipynb) · [3.2](version-03/QuantLab-V3.2.ipynb) | Two-stage predictions, feature selection and longer horizons |
 | **V4 current** | **[Main notebook](version-04/QuantLab-V4.ipynb)** | **Option range, volatility and calibrated intervals** |
 | V4 archive | [Original study](version-04-legacy/QuantLab-V4.ipynb) · [Dashboard](version-04-legacy/README.md) | Three models including the retired regime classifier |
-| V5 and V6 | [V5](version-05/QuantLab-V5.ipynb) · [V6](version-06/QuantLab-V6.ipynb) | Confidence, coverage and market regime experiments |
 | Additional research | [Model review](QuantLab-Model-Review.ipynb) | Historical regime diagnostics using the extended cache |
 
 ## Setup
@@ -75,5 +74,5 @@ Both training paths refresh the local model bundles, sample CSV and JSON report.
 Install the additional notebook dependencies with `python -m pip install -r archive-requirements.txt`. Open each notebook in a fresh kernel from its own folder. The standalone model review runs from the repository root.
 
 - V1 and the V2 pilot run offline. For later V2 and V3 experiments, check the [data guide](version-02/docs/README.md) and the notebook's setup cells. Some runs download over 900 MB.
-- The original V4, V5 and V6 use the same 29 data files as the main notebook. They import the three-model code in `version-04-legacy/` and keep their results separate from the current model. The [dashboard guide](version-04-legacy/README.md) covers its extra dependencies and local training.
+- The original V4 uses the same 29 data files as the main notebook. The [dashboard guide](version-04-legacy/README.md) covers its extra dependencies and local training.
 - The [model review](version-02/docs/README.md#model-review-inputs) needs the V2.7 cache and five additional files. Raw external data and fitted model bundles stay local.
